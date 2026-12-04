@@ -1,0 +1,69 @@
+== museum-in
+  ✔ entré dans le musée
+  ✔ carte du musée <article> ouverte avec E
+  ✔ la carte affiche sa source / sa mention fiction
+  ✔ sur les marches <li>
+  ✔ sur une lettre du <h1>
+  ✔ en haut de l’échelle <ul>
+  ✔ sur la mezzanine
+== antarctica
+  ✔ le joueur contrôle le père
+  ✔ sur la banquise mobile
+  ✔ sur la falaise de glace
+== z2006
+  ✔ Wi-Fi activé (checkbox)
+  ✔ propulsé par le <button> sur le serveur
+  ✔ pont de données solide
+  ✔ porte <form> ouverte (2008)
+  ✔ fragment INTELLIGENCE
+== z2011
+  ✔ sur la plateforme mobile
+  ✔ sur l’ascenseur vertical
+  cœurs après les lasers : 2
+  ✔ démarche scientifique dans l’ordre
+  ✔ tiroir <details> déplié
+  ✔ traversée sur la planche
+== z2016
+  ✔ 2 déchets <span> ramassés
+  ✔ 3 déchets ramassés
+  ✔ marches recyclées
+  ✔ énergie éolienne choisie (<select>)
+  ✔ sur l’ascenseur éolien
+  ✔ sur la falaise
+== z2020
+  ✔ couloir de contamination traversé avec le Bouclier
+  ✔ sur le plan <table>
+  ✔ pont <progress> rempli
+== z2023
+  ✔ robot apaisé (pouvoir PAIX)
+  ✔ Kernel Panic réparé
+  ✔ mur <textarea> devenu pont
+  ✔ double saut débloqué
+  ✔ double saut sur la corniche
+== planting
+  ✔ 5 fragments uniques
+== museum-out
+  ✔ retour au fils
+  ✔ sorti du musée
+  ✔ carte récupérée dans les racines
+== f-conflict
+  ✔ indice 1 (écharpe)
+  ✔ pont reconstruit par coopération
+  ✔ indice 2 (symbole)
+  ✔ zone des conflits restaurée
+== f-pollution
+  ✔ boue nettoyée (pouvoir PLANÈTE)
+  ✔ 3 énergies propres
+  ✔ pollution sous 20 % (<input type=range>)
+  ✔ indices 3 et 4
+== f-robots
+  ✔ robot marcheur apaisé
+  ✔ drone 1 apaisé
+  ✔ debout sur un drone apaisé
+  ✔ 6 indices
+  ✔ robot chasseur apaisé
+== lab
+  ✔ code 2026 accepté
+  ✔ écran de victoire : retrouvailles
+Durée : 312 s
+Erreurs console : []

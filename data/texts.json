@@ -1,0 +1,196 @@
+{
+  "title": "Rencontres au bout du monde",
+  "subtitle": "Un voyage entre le passé, le présent et le futur.",
+  "start": {
+    "play": "Jouer",
+    "continue": "Continuer",
+    "controls": "Commandes",
+    "back": "Retour",
+    "credits": "Un jeu de Kernel Panic Systems pour la Nuit de l'Info",
+    "press_key": "Appuie sur Entrée pour commencer"
+  },
+  "controls": {
+    "keyboard": [
+      {
+        "action": "Aller à gauche",
+        "keys": "← , Q ou A"
+      },
+      {
+        "action": "Aller à droite",
+        "keys": "→ ou D"
+      },
+      {
+        "action": "Sauter",
+        "keys": "Espace, ↑, Z ou W"
+      },
+      {
+        "action": "Grimper / descendre",
+        "keys": "↑ / ↓ sur une échelle"
+      },
+      {
+        "action": "Interagir, lire, continuer",
+        "keys": "E ou Entrée"
+      },
+      {
+        "action": "Pouvoirs",
+        "keys": "1 Ralenti · 2 Bouclier · 3 Nettoyage · 4 Apaisement"
+      },
+      {
+        "action": "Inspecteur HTML",
+        "keys": "I"
+      },
+      {
+        "action": "Pause",
+        "keys": "P ou Échap"
+      }
+    ],
+    "touch": [
+      {
+        "action": "Se déplacer",
+        "keys": "Boutons ◀ ▶"
+      },
+      {
+        "action": "Sauter",
+        "keys": "Bouton ▲"
+      },
+      {
+        "action": "Interagir",
+        "keys": "Bouton E"
+      },
+      {
+        "action": "Pouvoirs",
+        "keys": "Toucher les icônes du HUD"
+      },
+      {
+        "action": "Inspecteur / Pause",
+        "keys": "Boutons i et ⏸"
+      }
+    ]
+  },
+  "objectives": {
+    "steps": {
+      "intro": "Entre dans le musée",
+      "photo": "Trouve le couloir oublié",
+      "passe": "Traverse le temps et réunis les 5 fragments",
+      "plantation": "Plante la pousse et cache la carte",
+      "retour-2026": "Retrouve l'arbre au ruban rouge",
+      "futur-2046": "Suis les indices dans le monde de 2046",
+      "labo": "Entre dans le laboratoire secret"
+    },
+    "zones": {
+      "0": "Quitte l'Antarctique et gagne les montagnes",
+      "1": "Trouve le fragment INTELLIGENCE",
+      "2": "Trouve le fragment VIE",
+      "3": "Trouve le fragment PLANÈTE",
+      "4": "Trouve le fragment PAIX",
+      "5": "Trouve le fragment ESPOIR",
+      "6": "Trouve les 6 indices"
+    }
+  },
+  "powers": {
+    "ralenti": {
+      "name": "Ralenti",
+      "description": "Ralentit le temps autour de toi quelques secondes.",
+      "key": "1"
+    },
+    "bouclier": {
+      "name": "Bouclier",
+      "description": "Te protège d'un obstacle dangereux.",
+      "key": "2"
+    },
+    "nettoyage": {
+      "name": "Nettoyage",
+      "description": "Efface la pollution et libère le passage.",
+      "key": "3"
+    },
+    "apaisement": {
+      "name": "Apaisement",
+      "description": "Calme les robots agités autour de toi.",
+      "key": "4"
+    },
+    "double_saut": {
+      "name": "Double saut",
+      "description": "Saute une seconde fois en plein vol.",
+      "key": "Saut (en l'air)"
+    }
+  },
+  "inspector": {
+    "div": "<div> : une plateforme ou un mur solide. Pose-toi dessus.",
+    "button": "<button> : un ressort. Saute dessus pour t'envoler !",
+    "p": "<p> : un bloc de texte. Tu peux marcher dessus.",
+    "ul": "<ul> : une échelle. Grimpe avec ↑",
+    "li": "<li> : un barreau d'échelle. Un pas de plus vers le haut.",
+    "span": "<span> : un objet à ramasser (fragment, indice) ou une lettre-marche.",
+    "form": "<form> : une porte verrouillée. Réponds pour l'ouvrir.",
+    "input": "<input> : la serrure de la porte. Approche, appuie sur E et tape la réponse.",
+    "range": "<input type=\"range\"> : le régulateur de pollution. Fais-le glisser vers 0.",
+    "checkbox": "<input type=\"checkbox\"> : un interrupteur. Coche pour l'activer.",
+    "img": "<img> : un personnage du musée. Approche-toi et appuie sur E.",
+    "details": "<details> : un tiroir. Appuie sur E : il se déplie en planche.",
+    "progress": "<progress> : un pont en construction. Remplis-le pour traverser.",
+    "select": "<select> : le pupitre d'énergie. Choisis une source propre.",
+    "table": "<table> : le plan de la ville. Certaines cases sont piégées : regarde-les avec I.",
+    "textarea": "<textarea> : un mur qui s'allonge quand tu écris. Tape pour construire un pont.",
+    "dialog": "<dialog> : la bulle de dialogue. Appuie sur E pour continuer.",
+    "h1": "<h1> : un grand titre. Le sol le plus solide du niveau.",
+    "a": "<a> : un lien-portail. Il te téléporte vers la salle suivante du musée.",
+    "article": "<article> : une carte du musée. Appuie sur E pour la lire.",
+    "svg": "<svg> : un robot. Hostile en rouge, apaisé en bleu."
+  },
+  "kernel_panic": {
+    "messages": [
+      "KERNEL PANIC : pingouin.exe a glissé sur la banquise.",
+      "ERREUR 0xF15H : trop de poissons en mémoire. Digestion en cours…",
+      "SEGFAULT : le temps s'est replié sur lui-même. Merci de ne pas paniquer.",
+      "Attention : l'écharpe est entrée dans le ventilateur du CPU.",
+      "Redémarrage du continuum espace-temps… 3… 2… 1… *bip*"
+    ],
+    "repaired": "Système réparé"
+  },
+  "pause": {
+    "title": "Pause",
+    "resume": "Reprendre",
+    "restart": "Recommencer au point de sauvegarde",
+    "controls": "Commandes",
+    "quit": "Quitter"
+  },
+  "checkpoint": "Point de sauvegarde",
+  "game_over": {
+    "title": "Oups !",
+    "text": "Même les meilleurs explorateurs trébuchent.",
+    "retry": "Réessayer"
+  },
+  "victory": {
+    "title": "Retrouvailles",
+    "text": "Un père et son fils, réunis à travers le temps. Le futur n'est pas écrit : à nous de le construire, ensemble.",
+    "thanks": "Merci d'avoir joué !",
+    "replay": "Rejouer"
+  },
+  "rotate": "Tourne ton téléphone en mode paysage pour mieux jouer",
+  "alt": {
+    "pingu-pere": "Pingu, un pingouin à l'écharpe rouge, le regard déterminé",
+    "pingu-fils": "Le fils de Pingu, un jeune pingouin curieux avec un petit sac à dos",
+    "pingu-robot": "Un robot pingouin en métal gris-bleu, portant une vieille écharpe rouge délavée",
+    "prof": "Le professeur, un pingouin à lunettes avec un porte-bloc",
+    "ami1": "Un ami du fils, pingouin au bonnet à pompon",
+    "ami2": "Une amie du fils, pingouine avec des lunettes de natation sur la tête",
+    "herd1": "Un pingouin du troupeau de l'Antarctique",
+    "robot-gardien": "Un robot gardien rond aux yeux bleus, serrant un morceau d'écharpe rouge",
+    "fragment-intelligence": "Fragment INTELLIGENCE, éclat bleu avec une ampoule",
+    "fragment-vie": "Fragment VIE, éclat rose avec un cœur",
+    "fragment-planete": "Fragment PLANÈTE, éclat vert avec un globe et une feuille",
+    "fragment-paix": "Fragment PAIX, éclat blanc avec une colombe violette",
+    "fragment-espoir": "Fragment ESPOIR, éclat doré avec une étoile",
+    "carte": "Une carte lumineuse formée des cinq fragments",
+    "pousse": "Une jeune pousse d'arbre aux racines visibles",
+    "arbre": "Un grand arbre avec un ruban rouge noué au tronc",
+    "portail": "Un portail circulaire tourbillonnant, du bleu au rouge",
+    "minibus": "Le minibus scolaire de la sortie au musée",
+    "photo-pere": "Photo encadrée de Pingu, explorateur de l'Antarctique",
+    "echarpe": "Une écharpe rouge usée",
+    "symbole": "Un symbole gravé : un losange découpé en cinq parts",
+    "photo-dechiree": "Une photo déchirée d'un bébé pingouin dans une écharpe",
+    "labo": "Un laboratoire secret plongé dans une lumière bleue",
+    "ami3": "Un ami du fils, pingouin avec un gros casque audio"
+  }
+}

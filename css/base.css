@@ -1,0 +1,159 @@
+/* css/base.css, RENCONTRES AU BOUT DU MONDE
+   Choix : --cam-x est en px du monde ; le moteur ne pose que la variable. */
+
+:root {
+  --kps-blue: #3B4DA8;
+  --kps-violet: #7B3F8F;
+  --kps-red: #E63A3F;
+  --ink: #1E1B3A;
+  --snow: #F7F8FC;
+  --beak: #F2A33A;
+  --unit: 40px;
+  --world-h: 720px;
+  --ground: 80px;            /* hauteur de la dalle de sol (sol à top:640px) */
+  --kps-gradient: linear-gradient(135deg, var(--kps-blue), var(--kps-violet) 50%, var(--kps-red));
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;          /* pas de scroll */
+  background: var(--ink);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+
+/* ---------- Jeu ---------- */
+#game {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  --pollution: 0;
+  --progress: 0;
+  --cam-x: 0px;
+  --scale: 1;
+  background: var(--sky, #BFD8F5);
+  transition: background-color .6s ease;
+}
+
+/* Fond par époque */
+#game.era-2026 {
+  --sky: #BFD8F5;
+  background: linear-gradient(#CFE4FA, #EAF3FC 70%, #F7F8FC);
+}
+#game.era-past {
+  --sky: #C9CCD6;
+  background: linear-gradient(#D5D8E0, #B9BECB 80%, #A9AFBF);
+}
+#game.era-2046 {
+  --sky: #8A3A2A;
+  background: linear-gradient(#5A1E1E, #B5452B 55%, #E8883A);
+}
+#game.era-lab {
+  --sky: #0B1230;
+  background: linear-gradient(#050A1F, #0B1230 60%, #14224F);
+}
+
+/* ---------- Viewport ---------- */
+#viewport {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;   /* fallback */
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* ---------- Monde ---------- */
+#world {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: var(--world-h);
+  /* largeur très large : posée par le moteur (style inline) */
+  transform-origin: bottom left;
+  transform: scale(var(--scale)) translateX(calc(var(--cam-x) * -1));
+  will-change: transform;
+}
+
+/* ---------- Parallaxe ----------
+   Le monde recule déjà de --cam-x ; on le compense partiellement.
+   Vitesse apparente 0.2 / 0.5 / 0.8 => décalage = cam-x * (1 - vitesse). */
+.bg-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  will-change: transform;
+  background-repeat: repeat-x;     /* décors d'époque : motifs qui se répètent à l'infini */
+  background-position: left bottom;
+}
+.bg-far  { transform: translateX(calc(var(--cam-x) * 0.8)); z-index: 0; }
+.bg-mid  { transform: translateX(calc(var(--cam-x) * 0.5)); z-index: 1; }
+.bg-near { transform: translateX(calc(var(--cam-x) * 0.2)); z-index: 2; }
+
+/* ---------- Zones ---------- */
+.zone {
+  position: absolute;
+  bottom: 0;
+  height: var(--world-h);
+  width: calc(var(--unit) * 64);
+  z-index: 3;
+}
+
+#player { position: absolute; z-index: 10; }
+
+/* ---------- Décors (non solides, jamais cliquables) ----------
+   Choix : tous les .deco-xxx partagent cette base ; z-index négatif = toujours
+   derrière les éléments de gameplay (.g-*, z-index 1) car .zone crée son propre
+   contexte d'empilement. Exceptions (.deco-snow, .deco-soil) : voir zones-present.css. */
+[class^="deco-"], [class*=" deco-"] {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+
+#fx-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* ---------- Mouvement réduit ----------
+   Choix : même effet via la préférence système ET via le bouton #btn-reduce-motion
+   (le moteur pose #game.reduce-motion). */
+#game.reduce-motion .bg-far, #game.reduce-motion .bg-mid, #game.reduce-motion .bg-near {
+  transform: none; will-change: auto;
+}
+#game.reduce-motion *, #game.reduce-motion *::before, #game.reduce-motion *::after {
+  animation-duration: .001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .001ms !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bg-far, .bg-mid, .bg-near { transform: none; will-change: auto; }
+  #world { will-change: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "intro-bus": [
+    { "who": "prof", "text": "Terminus, tout le monde descend ! Bienvenue au musée de l'Humanité.", "emotion": "joie" },
+    { "who": "prof", "text": "Règle n°1 : on ne touche pas aux œuvres. Règle n°2 : on reste groupés.", "emotion": "calme" },
+    { "who": "ami1", "text": "Et la règle n°3 : on trouve la cafétéria ?", "emotion": "joie" },
+    { "who": "prof", "text": "Rendez-vous au minibus à 17 h. Pas une minute de plus !", "emotion": "détermination" },
+    { "who": "fils", "text": "Le musée des réussites… J'espère qu'il y a des pingouins dedans.", "emotion": "surprise" }
+  ],
+  "intro-musee": [
+    { "who": "ami1", "text": "Trop bien, une salle sur les robots ! J'y cours !", "emotion": "joie" },
+    { "who": "ami2", "text": "Moi je vais voir les fusées. Tu viens ?", "emotion": "joie" },
+    { "who": "fils", "text": "Allez-y, je vous rejoins… Je veux voir un truc.", "emotion": "calme" },
+    { "who": "fils", "text": "Ce couloir est vide. Bizarre, il n'est même pas sur le plan.", "emotion": "surprise" }
+  ],
+  "intro-photo": [
+    { "who": "fils", "text": "Attends… Cette écharpe. Ce regard. C'est… papa ?", "emotion": "surprise" },
+    { "who": "fils", "text": "« Pingu, explorateur de l'Antarctique. » C'est bien lui.", "emotion": "surprise" },
+    { "who": "fils", "text": "J'étais tout petit quand il est parti. Je me souviens à peine de sa voix.", "emotion": "tristesse" },
+    { "who": "fils", "text": "Pourquoi ta photo est ici, papa ? Qu'est-ce que tu as fait ?", "emotion": "tristesse" }
+  ],
+  "intro-portail": [
+    { "who": "voix", "text": "Bzzzt… Anomalie temporelle détectée.", "emotion": "calme" },
+    { "who": "fils", "text": "Le cadre brille ! Il… il s'ouvre ?!", "emotion": "peur" },
+    { "who": "fils", "text": "Ça m'aspire ! Quelqu'un ! Au secours !", "emotion": "peur" },
+    { "who": "voix", "text": "Destination : le passé. Bon voyage.", "emotion": "calme" }
+  ],
+  "antarctique": [
+    { "who": "herd1", "text": "Pingu, tu pars vraiment ? Les montagnes, c'est loin !", "emotion": "tristesse" },
+    { "who": "pere", "text": "Il faut que je comprenne comment rendre le futur meilleur.", "emotion": "détermination" },
+    { "who": "herd1", "text": "Et tu reviendras pour la pêche du printemps ?", "emotion": "tristesse" },
+    { "who": "pere", "text": "Gardez-moi un poisson. Un gros, hein !", "emotion": "joie" },
+    { "who": "pere", "text": "En route. Cinq fragments m'attendent quelque part dans le temps.", "emotion": "détermination" }
+  ],
+  "fragment-1": [
+    { "who": "pere", "text": "L'Intelligence… c'est apprendre ensemble et partager ce qu'on sait.", "emotion": "calme" }
+  ],
+  "fragment-2": [
+    { "who": "pere", "text": "La Vie… chaque soin donné, chaque découverte, protège quelqu'un.", "emotion": "calme" }
+  ],
+  "fragment-3": [
+    { "who": "pere", "text": "La Planète… on n'en a qu'une. La protéger, c'est protéger nos enfants.", "emotion": "détermination" }
+  ],
+  "fragment-4": [
+    { "who": "pere", "text": "La Paix… elle ne tombe pas du ciel. On la construit en s'entraidant.", "emotion": "calme" }
+  ],
+  "fragment-5": [
+    { "who": "pere", "text": "L'Espoir… tant qu'une seule graine pousse, rien n'est perdu.", "emotion": "joie" }
+  ],
+  "plantation": [
+    { "who": "pere", "text": "Les cinq fragments s'assemblent… Une carte ! Elle montre le futur.", "emotion": "surprise" },
+    { "who": "pere", "text": "Petite pousse, je te confie ce trésor. Garde-le dans tes racines.", "emotion": "calme" },
+    { "who": "pere", "text": "Un ruban rouge, pour qu'on te reconnaisse.", "emotion": "calme" },
+    { "who": "pere", "text": "Si un jour quelqu'un de courageux te trouve… je crois que je sais qui.", "emotion": "tristesse" },
+    { "who": "pere", "text": "Grandis bien, mon petit. Et n'aie jamais peur d'avancer.", "emotion": "détermination" }
+  ],
+  "retour-2026": [
+    { "who": "fils", "text": "Aïe… Je suis par terre. Le musée ? Je suis revenu ?", "emotion": "surprise" },
+    { "who": "fils", "text": "J'ai rêvé ? Non… J'ai vu papa. Il marchait dans la neige.", "emotion": "surprise" },
+    { "who": "fils", "text": "Il parlait d'une pousse et d'une carte. Je dois la retrouver.", "emotion": "détermination" }
+  ],
+  "arbre": [
+    { "who": "fils", "text": "Un grand arbre dans le jardin du musée… avec un ruban rouge !", "emotion": "surprise" },
+    { "who": "fils", "text": "Il y a quelque chose entre les racines. Une carte !", "emotion": "joie" },
+    { "who": "fils", "text": "Elle est restée cachée tout ce temps… rien que pour moi ?", "emotion": "tristesse" },
+    { "who": "fils", "text": "Merci, papa. Cette fois, c'est à moi de partir.", "emotion": "détermination" }
+  ],
+  "depart-2046": [
+    { "who": "fils", "text": "La carte s'emboîte dans le cadre du portail.", "emotion": "calme" },
+    { "who": "voix", "text": "Clé reconnue. Destination : 2046.", "emotion": "calme" },
+    { "who": "fils", "text": "2046 ? Je ne sais pas ce qui m'attend… mais j'y vais.", "emotion": "détermination" }
+  ],
+  "indice-1": [
+    { "who": "fils", "text": "Une écharpe usée, prise dans les barbelés… Elle me dit quelque chose.", "emotion": "surprise" }
+  ],
+  "indice-2": [
+    { "who": "fils", "text": "Ce symbole gravé… le même que sur ma vieille peluche. Coïncidence ?", "emotion": "surprise" }
+  ],
+  "indice-3": [
+    { "who": "fils", "text": "Une photo déchirée : un bébé pingouin dans une écharpe. C'est… moi ?", "emotion": "surprise" }
+  ],
+  "indice-4": [
+    { "who": "voix", "text": "Petit… c'est toi ?", "emotion": "surprise" }
+  ],
+  "indice-5": [
+    { "who": "fils", "text": "Des traces de portail, comme au musée. Quelqu'un est passé par ici.", "emotion": "détermination" }
+  ],
+  "indice-6": [
+    { "who": "robot", "text": "Zone interdite. Demi-tour… Bzzt… Pourquoi tu me regardes comme ça ?", "emotion": "calme" }
+  ],
+  "labo": [
+    { "who": "fils", "text": "Un laboratoire secret… Tout est éteint, sauf une lumière bleue.", "emotion": "peur" },
+    { "who": "fils", "text": "Un robot, assis au centre. Il ne bouge pas.", "emotion": "peur" },
+    { "who": "fils", "text": "Il porte une écharpe… la même que celle que j'ai trouvée.", "emotion": "surprise" },
+    { "who": "fils", "text": "Hé… Tu m'entends ?", "emotion": "calme" }
+  ],
+  "revelation": [
+    { "who": "robot", "text": "Système… réveillé. Cette voix… Petit, c'est vraiment toi ?", "emotion": "surprise" },
+    { "who": "fils", "text": "Tu… tu connais mon nom ? Qui es-tu ?", "emotion": "peur" },
+    { "who": "robot", "text": "C'est moi, ton père. Pingu. Après la carte, le portail m'a emporté.", "emotion": "tristesse" },
+    { "who": "robot", "text": "Il m'a jeté loin dans le futur. Mon corps était trop abîmé.", "emotion": "tristesse" },
+    { "who": "robot", "text": "Des scientifiques ont sauvé mon esprit dans ce corps de métal.", "emotion": "calme" },
+    { "who": "fils", "text": "Papa… Tu es là. Tu as toujours été là.", "emotion": "joie" }
+  ],
+  "fin": [
+    { "who": "fils", "text": "Je t'ai cherché à travers le temps, papa.", "emotion": "joie" },
+    { "who": "robot", "text": "Et moi, je t'ai laissé une carte pour que tu me trouves.", "emotion": "joie" },
+    { "who": "fils", "text": "Tu es différent… mais ton cœur, lui, n'a pas changé.", "emotion": "joie" },
+    { "who": "robot", "text": "Alors rentrons. Il reste tant d'arbres à planter ensemble.", "emotion": "détermination" },
+    { "who": "fils", "text": "Le futur n'est pas écrit. On va l'écrire tous les deux.", "emotion": "joie" }
+  ]
+}

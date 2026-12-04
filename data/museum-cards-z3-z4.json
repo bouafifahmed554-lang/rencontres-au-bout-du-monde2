@@ -1,0 +1,122 @@
+[
+  {
+    "id": "z3-odd",
+    "zone": 3,
+    "year": 2016,
+    "title": "17 objectifs pour un monde meilleur",
+    "text": "L'ONU fixe 17 Objectifs de développement durable à atteindre d'ici 2030 : éliminer la pauvreté et la faim, protéger la planète, donner accès à l'éducation et à la santé.",
+    "why": "Un plan commun à tous les pays, pour ne laisser personne de côté.",
+    "source_name": "ONU – Objectifs de développement durable",
+    "source_url": "https://www.un.org/sustainabledevelopment/fr/objectifs-de-developpement-durable/",
+    "confidence": "vérifié",
+    "note": "Adoptés le 25 septembre 2015, en application depuis le 1er janvier 2016."
+  },
+  {
+    "id": "z3-accord-paris",
+    "zone": 3,
+    "year": 2016,
+    "title": "L'Accord de Paris entre en vigueur",
+    "text": "Le 4 novembre 2016, l'Accord de Paris sur le climat entre en vigueur. Les pays s'engagent à limiter le réchauffement bien en dessous de 2 °C, et si possible à 1,5 °C.",
+    "why": "Presque tous les pays du monde s'accordent pour protéger le climat ensemble.",
+    "source_name": "CCNUCC (ONU Climat) – The Paris Agreement",
+    "source_url": "https://unfccc.int/process-and-meetings/the-paris-agreement",
+    "confidence": "vérifié",
+    "note": ""
+  },
+  {
+    "id": "z3-kigali",
+    "zone": 3,
+    "year": 2016,
+    "title": "L'amendement de Kigali",
+    "text": "Le 15 octobre 2016, à Kigali (Rwanda), près de 200 pays décident de réduire les HFC, des gaz utilisés dans les frigos et les climatiseurs qui réchauffent fortement le climat.",
+    "why": "Un accord concret qui pourrait éviter jusqu'à 0,4 °C de réchauffement d'ici 2100.",
+    "source_name": "PNUE – About Montreal Protocol",
+    "source_url": "https://www.unep.org/ozonaction/who-we-are/about-montreal-protocol",
+    "confidence": "vérifié",
+    "note": ""
+  },
+  {
+    "id": "z3-giec-1-5",
+    "zone": 3,
+    "year": 2018,
+    "title": "Le rapport du GIEC sur 1,5 °C",
+    "text": "Le 8 octobre 2018, le GIEC publie un rapport spécial sur un réchauffement de 1,5 °C. Il a été écrit par 91 scientifiques de 40 pays, à partir de milliers d'études.",
+    "why": "La science explique clairement les risques et les solutions pour agir à temps.",
+    "source_name": "GIEC (IPCC) – Special Report: Global Warming of 1.5 °C",
+    "source_url": "https://www.ipcc.ch/sr15/",
+    "confidence": "vérifié",
+    "note": ""
+  },
+  {
+    "id": "z3-renouvelables",
+    "zone": 3,
+    "year": 2019,
+    "title": "Le boom des énergies renouvelables",
+    "text": "En 2019, les énergies renouvelables représentent 72 % des nouvelles capacités électriques installées dans le monde. Le solaire et l'éolien en fournissent 90 %.",
+    "why": "Produire de l'électricité sans polluer l'air devient de plus en plus courant.",
+    "source_name": "IRENA – communiqué du 6 avril 2020",
+    "source_url": "https://www.irena.org/News/pressreleases/2020/Apr/Renewables-Account-for-Almost-Three-Quarters-of-New-Capacity-in-2019",
+    "confidence": "vérifié",
+    "note": ""
+  },
+  {
+    "id": "z4-genome",
+    "zone": 4,
+    "year": 2020,
+    "title": "Le virus décodé et partagé",
+    "text": "Dès janvier 2020, des chercheurs chinois partagent en ligne le génome du nouveau coronavirus. Les laboratoires du monde entier peuvent aussitôt préparer des tests et des vaccins.",
+    "why": "Partager la science ouvertement a fait gagner un temps précieux contre la maladie.",
+    "source_name": "OMS – Chronologie de l'action de l'OMS face à la COVID-19",
+    "source_url": "https://www.who.int/news/item/29-06-2020-covidtimeline",
+    "confidence": "vérifié",
+    "note": ""
+  },
+  {
+    "id": "z4-soignants",
+    "zone": 4,
+    "year": 2020,
+    "title": "L'année des soignants",
+    "text": "L'OMS avait choisi 2020 comme Année internationale des infirmières et des sages-femmes. Pendant la pandémie, les soignants du monde entier se sont mobilisés pour soigner les malades.",
+    "why": "Leur courage et leur dévouement ont sauvé d'innombrables vies.",
+    "source_name": "OMS – Year of the Nurse and the Midwife 2020",
+    "source_url": "https://www.who.int/campaigns/annual-theme/year-of-the-nurse-and-the-midwife-2020",
+    "confidence": "vérifié",
+    "note": ""
+  },
+  {
+    "id": "z4-vaccins",
+    "zone": 4,
+    "year": 2020,
+    "title": "Des vaccins en moins d'un an",
+    "text": "Le 8 décembre 2020, le Royaume-Uni commence la vaccination contre la COVID-19, moins d'un an après l'identification du virus. Jamais un vaccin n'avait été mis au point aussi vite.",
+    "why": "Des années de recherche et une coopération mondiale ont permis de protéger des millions de vies.",
+    "source_name": "Wikipedia (EN) – COVID-19 vaccination in the United Kingdom",
+    "source_url": "https://en.wikipedia.org/wiki/COVID-19_vaccination_in_the_United_Kingdom",
+    "confidence": "vérifié",
+    "note": ""
+  },
+  {
+    "id": "z4-covax",
+    "zone": 4,
+    "year": 2021,
+    "title": "COVAX : des vaccins pour tous",
+    "text": "Le 24 février 2021, le Ghana reçoit 600 000 doses : c'est la première livraison de COVAX, un dispositif créé pour partager les vaccins avec les pays qui en ont le plus besoin.",
+    "why": "La solidarité internationale aide à protéger aussi les pays les moins riches.",
+    "source_name": "Wikipedia (EN) – COVAX",
+    "source_url": "https://en.wikipedia.org/wiki/COVAX",
+    "confidence": "vérifié",
+    "note": ""
+  },
+  {
+    "id": "z4-ukraine-solidarite",
+    "zone": 4,
+    "year": 2022,
+    "title": "Solidarité avec les réfugiés d'Ukraine",
+    "text": "Après l'invasion à grande échelle de l'Ukraine le 24 février 2022, des millions de personnes fuient. Pays voisins, ONU, associations et habitants s'organisent pour les accueillir.",
+    "why": "Dans l'épreuve, l'entraide entre les peuples protège les plus fragiles.",
+    "source_name": "HCR (UNHCR) – Ukraine emergency",
+    "source_url": "https://www.unhcr.org/emergencies/ukraine-emergency",
+    "confidence": "vérifié",
+    "note": ""
+  }
+]

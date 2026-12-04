@@ -1,0 +1,110 @@
+[
+  {
+    "id": "z5-cop28",
+    "zone": 5,
+    "year": 2023,
+    "title": "Tripler les énergies renouvelables",
+    "text": "En décembre 2023, à la COP28 de Dubaï, les pays s'accordent pour tripler les capacités d'énergies renouvelables dans le monde d'ici 2030.",
+    "why": "Un objectif commun pour une énergie plus propre partout sur la planète.",
+    "source_name": "CCNUCC (ONU Climat) – COP28",
+    "source_url": "https://unfccc.int/cop28",
+    "confidence": "vérifié",
+    "note": ""
+  },
+  {
+    "id": "z5-unesco-ia-ecole",
+    "zone": 5,
+    "year": 2023,
+    "title": "Des repères pour l'IA à l'école",
+    "text": "En septembre 2023, l'UNESCO publie le premier guide mondial sur l'usage de l'IA générative dans l'éducation et la recherche, avec des conseils pour protéger les élèves.",
+    "why": "Aider les écoles à utiliser l'IA de façon utile, juste et sûre.",
+    "source_name": "UNESCO – Guidance for generative AI in education and research",
+    "source_url": "https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research",
+    "confidence": "vérifié",
+    "note": ""
+  },
+  {
+    "id": "z5-ai-act",
+    "zone": 5,
+    "year": 2024,
+    "title": "Des règles pour l'IA",
+    "text": "Le 1er août 2024, le règlement européen sur l'intelligence artificielle entre en vigueur. C'est l'une des premières grandes lois qui fixent des règles pour une IA sûre et digne de confiance.",
+    "why": "Encadrer l'IA pour qu'elle reste au service des humains.",
+    "source_name": "Commission européenne – AI Act enters into force",
+    "source_url": "https://commission.europa.eu/news/ai-act-enters-force-2024-08-01_en",
+    "confidence": "vérifié",
+    "note": ""
+  },
+  {
+    "id": "z5-nobel-physique-ia",
+    "zone": 5,
+    "year": 2024,
+    "title": "Nobel de physique : neurones artificiels",
+    "text": "Le 8 octobre 2024, le prix Nobel de physique est attribué à John Hopfield et Geoffrey Hinton pour leurs travaux sur les réseaux de neurones artificiels, à la base de l'IA moderne.",
+    "why": "Des recherches commencées il y a 40 ans rendent possible l'essor actuel de l'IA.",
+    "source_name": "Prix Nobel – Physique 2024, communiqué",
+    "source_url": "https://www.nobelprize.org/prizes/physics/2024/press-release/",
+    "confidence": "vérifié",
+    "note": ""
+  },
+  {
+    "id": "z5-alphafold",
+    "zone": 5,
+    "year": 2024,
+    "title": "Nobel de chimie pour AlphaFold",
+    "text": "Le 9 octobre 2024, le prix Nobel de chimie récompense David Baker, ainsi que Demis Hassabis et John Jumper, créateurs d'AlphaFold, une IA qui prédit la forme des protéines.",
+    "why": "Comprendre les protéines aide à concevoir de nouveaux médicaments plus vite.",
+    "source_name": "Prix Nobel – Chimie 2024, communiqué",
+    "source_url": "https://www.nobelprize.org/prizes/chemistry/2024/press-release/",
+    "confidence": "vérifié",
+    "note": ""
+  },
+  {
+    "id": "z6-villes-reconstruites",
+    "zone": 6,
+    "year": 2046,
+    "title": "Les villes reconstruites",
+    "text": "En 2046, des villes abîmées par les conflits sont rebâties ensemble par des habitants, des ingénieurs et des robots venus de nombreux pays. La coopération a remplacé la rivalité.",
+    "why": "Imaginer la paix, c'est déjà commencer à la construire.",
+    "source_name": "Fiction – Musée Rencontres au bout du monde",
+    "source_url": "",
+    "confidence": "fiction",
+    "note": "Carte imaginaire : ce futur n'existe pas encore."
+  },
+  {
+    "id": "z6-air-respirable",
+    "zone": 6,
+    "year": 2046,
+    "title": "L'air redevenu respirable",
+    "text": "En 2046, grâce aux énergies propres et à des millions d'arbres plantés, l'air des grandes villes est redevenu respirable. Les enfants jouent dehors sans masque.",
+    "why": "Chaque arbre planté aujourd'hui est un souffle d'air pour demain.",
+    "source_name": "Fiction – Musée Rencontres au bout du monde",
+    "source_url": "",
+    "confidence": "fiction",
+    "note": "Carte imaginaire : ce futur n'existe pas encore."
+  },
+  {
+    "id": "z6-ia-pour-tous",
+    "zone": 6,
+    "year": 2046,
+    "title": "Une IA au service de tous",
+    "text": "En 2046, l'IA suit des règles partagées par tous les pays. Elle aide à soigner, à apprendre et à protéger la planète, et reste au service de tous.",
+    "why": "Une intelligence utile est une intelligence partagée et bien encadrée.",
+    "source_name": "Fiction – Musée Rencontres au bout du monde",
+    "source_url": "",
+    "confidence": "fiction",
+    "note": "Carte imaginaire : ce futur n'existe pas encore."
+  },
+  {
+    "id": "z6-voyage-temporel",
+    "zone": 6,
+    "year": 2046,
+    "title": "Le mystère du portail",
+    "text": "Selon une vieille légende du musée, en 2026, un voyageur aurait franchi un portail lumineux vers le futur. Personne ne l'a jamais revu… pour l'instant.",
+    "why": "Le temps sépare parfois ceux qui s'aiment, mais ne les fait jamais oublier.",
+    "source_name": "Fiction – Musée Rencontres au bout du monde",
+    "source_url": "",
+    "confidence": "fiction",
+    "note": "Carte imaginaire : ce futur n'existe pas encore."
+  }
+]

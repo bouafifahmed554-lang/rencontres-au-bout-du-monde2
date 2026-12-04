@@ -1,0 +1,17 @@
+✔ pas de bouton Continuer sans sauvegarde
+✔ bouton Continuer après rechargement
+✔ reprise au point de sauvegarde ['z2011', 1560, 'intelligence', 'pere']
+✔ pause (P)
+✔ le temps de jeu est figé en pause
+✔ reprise (Échap)
+✔ mode inspecteur (I) + infobulle
+✔ pouvoir Ralenti (1)
+✔ toujours posé sur le sol après redimensionnement (pieds 640.0)
+✔ bouton Réduire les animations
+✔ salle des collections : 29 cartes dont 4 imaginaires
+✔ commandes tactiles visibles
+✔ bouton tactile ▶ déplace le personnage (330 → 518)
+✔ bouton tactile ▲ fait sauter
+✔ conseil « mode paysage » en portrait
+Erreurs JS : []
+RÉSULTAT : OK (15/15)

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 80" width="64" height="80" role="img">
+<title>Père Pingu</title>
+<!-- Choix : sac marron #8A5A2B (hors palette, pour ne pas se confondre avec l'écharpe) ; ids par pose : idle-body, idle-head, idle-wing-l/r, idle-foot-l/r, idle-scarf -->
+<style>.pe-ft{fill:#F2A33A;stroke:#1E1B3A;stroke-width:1.4}.pe-ln{fill:none;stroke:url(#pe-g);stroke-width:2.6;stroke-linecap:round}.pe-sc{fill:#E63A3F;stroke:#1E1B3A;stroke-width:1.2;stroke-linejoin:round}</style>
+<defs>
+<linearGradient id="pe-g" gradientUnits="userSpaceOnUse" x1="14" y1="6" x2="50" y2="67"><stop offset="0" stop-color="#3B4DA8"/><stop offset=".5" stop-color="#7B3F8F"/><stop offset="1" stop-color="#E63A3F"/></linearGradient>
+<path id="pe-shape" d="M32 6C22 6 18 14 18 23C18 30 15 37 14 47C13 58 18 67 32 67C46 67 51 58 50 47C49 37 46 30 46 23C46 14 42 6 32 6Z" fill="#F7F8FC" stroke="url(#pe-g)" stroke-width="3" stroke-linejoin="round"/>
+<path id="pe-belly" class="pe-ln" d="M24 66C22 52 26 45 32 45C38 45 42 52 40 66"/>
+<path id="pe-wing" class="pe-ln" d="M19 33C15 42 15 54 20 61"/>
+<g id="pe-bag"><path d="M44 35L21 57" stroke="#8A5A2B" stroke-width="2.4" stroke-linecap="round"/><rect x="10" y="52" width="12" height="11" rx="3" fill="#8A5A2B" stroke="#1E1B3A" stroke-width="1.4"/><path d="M10 56h12" stroke="#1E1B3A" stroke-width="1.2"/></g>
+<path id="pe-collar" class="pe-sc" d="M19 34Q32 42 46 33L47 39Q32 48 18 40Z"/>
+<g id="pe-head"><path d="M26 21q3-3.5 6 0M36 21q3-3.5 6 0" fill="none" stroke="#1E1B3A" stroke-width="2" stroke-linecap="round"/><path d="M33 26.5L39 25.5L44 27L39 32Z" fill="#F2A33A" stroke="#1E1B3A" stroke-width="1.2" stroke-linejoin="round"/></g>
+</defs>
+
+<g class="pose pose-idle">
+<ellipse id="idle-foot-l" class="pe-ft" cx="27" cy="69" rx="5.5" ry="2.6"/>
+<ellipse id="idle-foot-r" class="pe-ft" cx="39" cy="69" rx="5.5" ry="2.6"/>
+<g id="idle-body"><use href="#pe-shape"/><use href="#pe-belly"/><use id="idle-wing-l" href="#pe-wing"/><use id="idle-wing-r" href="#pe-wing" transform="matrix(-1 0 0 1 64 0)"/><use href="#pe-bag"/></g>
+<g id="idle-scarf"><use href="#pe-collar"/><path class="pe-sc" d="M19 37Q10 38 6 44Q11 43 14 42Q11 46 10 51Q16 47 21 41Z"/></g>
+<use id="idle-head" href="#pe-head"/>
+</g>
+
+<g class="pose pose-walk-a" style="display:none">
+<ellipse id="walk-a-foot-l" class="pe-ft" cx="37" cy="69" rx="5.5" ry="2.6"/>
+<ellipse id="walk-a-foot-r" class="pe-ft" cx="24" cy="66.5" rx="5.5" ry="2.6"/>
+<g transform="rotate(-3 32 67)">
+<g id="walk-a-body"><use href="#pe-shape"/><use href="#pe-belly"/><use id="walk-a-wing-l" href="#pe-wing" transform="rotate(14 19 34)"/><use id="walk-a-wing-r" href="#pe-wing" transform="rotate(14 45 34) matrix(-1 0 0 1 64 0)"/><use href="#pe-bag"/></g>
+<g id="walk-a-scarf"><use href="#pe-collar"/><path class="pe-sc" d="M19 36Q10 33 5 36Q10 38 13 39Q9 42 8 46Q15 43 21 40Z"/></g>
+<use id="walk-a-head" href="#pe-head"/>
+</g></g>
+
+<g class="pose pose-walk-b" style="display:none">
+<ellipse id="walk-b-foot-l" class="pe-ft" cx="40" cy="66.5" rx="5.5" ry="2.6"/>
+<ellipse id="walk-b-foot-r" class="pe-ft" cx="27" cy="69" rx="5.5" ry="2.6"/>
+<g transform="rotate(3 32 67)">
+<g id="walk-b-body"><use href="#pe-shape"/><use href="#pe-belly"/><use id="walk-b-wing-l" href="#pe-wing" transform="rotate(-14 19 34)"/><use id="walk-b-wing-r" href="#pe-wing" transform="rotate(-14 45 34) matrix(-1 0 0 1 64 0)"/><use href="#pe-bag"/></g>
+<g id="walk-b-scarf"><use href="#pe-collar"/><path class="pe-sc" d="M19 38Q10 42 7 49Q12 47 15 45Q13 50 13 55Q19 50 21 42Z"/></g>
+<use id="walk-b-head" href="#pe-head"/>
+</g></g>
+
+<g class="pose pose-jump" style="display:none">
+<ellipse id="jump-foot-l" class="pe-ft" cx="28" cy="66" rx="5.5" ry="2.6"/>
+<ellipse id="jump-foot-r" class="pe-ft" cx="38" cy="66" rx="5.5" ry="2.6"/>
+<g transform="translate(0 -4)">
+<g id="jump-body"><use href="#pe-shape"/><use href="#pe-belly"/><use id="jump-wing-l" href="#pe-wing" transform="rotate(28 19 34)"/><use id="jump-wing-r" href="#pe-wing" transform="rotate(-28 45 34) matrix(-1 0 0 1 64 0)"/><use href="#pe-bag"/></g>
+<g id="jump-scarf"><use href="#pe-collar"/><path class="pe-sc" d="M19 36Q11 28 6 28Q10 33 13 35Q8 36 6 40Q14 39 21 40Z"/></g>
+<use id="jump-head" href="#pe-head"/>
+</g></g>
+</svg>

@@ -1,0 +1,101 @@
+/* css/zones/zones-future.css : intégration (série C5 non livrée par l'agent C).
+   2046 rouge/orangé, fumée, alertes ; chaque zone a un état .is-restored (couleurs apaisées).
+   Puis le laboratoire secret, bleu nuit. */
+
+/* =========================================================
+   2046 · commun
+   ========================================================= */
+#game.era-2046 .bg-far {
+  background:
+    linear-gradient(90deg, transparent 0 40px, #4A1E22 40px 140px, transparent 140px) left bottom 80px / 520px 340px repeat-x,
+    linear-gradient(90deg, transparent 0 200px, #5A2428 200px 260px, transparent 260px) left bottom 80px / 520px 420px repeat-x,
+    linear-gradient(90deg, transparent 0 330px, #4A1E22 330px 470px, transparent 470px) left bottom 80px / 520px 260px repeat-x;
+}
+#game.era-2046 .bg-mid {
+  background:
+    radial-gradient(circle 5px at 30px 30px, #FF5A3A 0 96%, transparent) left bottom 300px / 160px 120px,
+    radial-gradient(ellipse 200px 60px at 50% 100%, rgba(60, 20, 20, .6) 0 96%, transparent) left bottom 80px / 400px 120px repeat-x;
+  animation: alarm 1.6s steps(2) infinite;
+}
+@keyframes alarm { 50% { filter: brightness(.7); } }
+#game.era-2046 .bg-near { background: linear-gradient(90deg, transparent 0 100px, #3A1416 100px 106px, transparent 106px) left bottom 80px / 200px 90px repeat-x; }
+#game.era-2046 #zone-2046-conflict.is-restored ~ *,
+#game.era-2046 .is-restored { --restored: 1; }
+.zone.is-restored .deco-smog { opacity: 0; }
+.g-platform.is-ground.is-rubble { background: linear-gradient(#6E5A54, #4A3A36); border-top-color: #9A8A84; }
+.g-platform.is-ground.is-ash { background: linear-gradient(#5A5550, #3E3A36); border-top-color: #8A847C; }
+.g-platform.is-ground.is-metal { background: repeating-linear-gradient(90deg, #6E7890 0 38px, #5A6378 38px 40px); border-top-color: #FFC94A; }
+#zone-2046-conflict .deco-year, #zone-2046-pollution .deco-year, #zone-2046-robots .deco-year { color: rgba(255, 233, 168, .08); }
+
+/* =========================================================
+   ZONE 1 · Conflits
+   ========================================================= */
+#game[data-zone="zone-2046-conflict"] { background: linear-gradient(#3A1214, #8A2E24 50%, #D2672E); transition: background 1.5s; }
+#game[data-zone="zone-2046-conflict"]:has(.zone.is-restored) { background: linear-gradient(#8FB9E8, #F3D9C4 60%, #FBE8D0); }
+.deco-ruinscape {
+  z-index: -2 !important; opacity: .6;
+  background:
+    linear-gradient(75deg, transparent 45%, #2A1012 46% 70%, transparent 71%) 0 100px / 300px 420px repeat-x,
+    linear-gradient(105deg, transparent 30%, #3A1416 31% 60%, transparent 61%) 140px 160px / 360px 360px repeat-x;
+  transition: filter 1.5s, opacity 1.5s;
+}
+.zone.is-restored .deco-ruinscape { filter: hue-rotate(190deg) brightness(2.4) saturate(.4); opacity: .35; }
+.deco-wire { background: repeating-linear-gradient(135deg, transparent 0 8px, #2A2A2A 8px 10px, transparent 10px 18px), repeating-linear-gradient(45deg, transparent 0 8px, #2A2A2A 8px 10px, transparent 10px 18px); opacity: .8; }
+.deco-engraving { background: linear-gradient(#8A847C, #6E6862); border: 4px solid #4A3A36; border-radius: 10px; }
+.deco-engraving::after { content: ""; position: absolute; inset: 30px; border: 3px solid #F2D27A; transform: rotate(45deg); opacity: .8; }
+
+/* =========================================================
+   ZONE 2 · Pollution extrême (--pollution de 1 à 0)
+   ========================================================= */
+#game[data-zone="zone-2046-pollution"] { background: linear-gradient(#4A3A20, #8A6A3A 55%, #B89A5A); }
+#game[data-zone="zone-2046-pollution"]:has(.zone.is-restored) { background: linear-gradient(#7FB2E8, #CFE6F5 60%, #EAF6E8); }
+#zone-2046-pollution .deco-smog { background: linear-gradient(rgba(70, 55, 25, .85), rgba(110, 90, 45, .55) 60%, rgba(110, 90, 45, .2)); }
+#zone-2046-pollution { filter: saturate(calc(1.2 - var(--pollution, 1) * .7)); transition: filter 1s; }
+.deco-console { background: linear-gradient(#3A3F55, #26293A); border: 4px solid var(--ink); border-radius: 18px 18px 0 0; }
+.g-wall.is-plant { background: linear-gradient(#5D6B8F, #39466A); border-color: var(--ink); }
+.g-wall.is-toxic {
+  border: 0; border-radius: 40px; box-shadow: none;
+  background: radial-gradient(ellipse at 50% 30%, rgba(120, 140, 40, .95), rgba(80, 90, 30, .85) 60%, rgba(60, 70, 20, .4));
+  animation: smog-wobble 1.6s ease-in-out infinite alternate; transition: opacity 1.2s, transform 1.2s;
+}
+.g-wall.is-toxic.is-clear { opacity: 0; transform: scaleX(.2); }
+
+/* =========================================================
+   ZONE 3 · Robots incontrôlés
+   ========================================================= */
+#game[data-zone="zone-2046-robots"] { background: linear-gradient(#2A1A14, #6A3A1E 55%, #B86A2E); }
+#game[data-zone="zone-2046-robots"]:has(.zone.is-restored) { background: linear-gradient(#5D7FC8, #B9CDF0 60%, #E3EAF8); }
+.deco-factoryline {
+  z-index: -2 !important; opacity: .55;
+  background:
+    repeating-linear-gradient(90deg, #2A2E40 0 30px, #3A3F55 30px 34px) left bottom 120px / 100% 24px no-repeat,
+    radial-gradient(circle 14px at 50% 50%, #FF5A3A 0 60%, transparent 70%) 0 30px / 420px 80px no-repeat,
+    linear-gradient(90deg, transparent 0 60px, #26293A 60px 200px, transparent 200px) left 0 top 20px / 420px 140px repeat-x;
+}
+.zone.is-restored .deco-factoryline { filter: hue-rotate(180deg); }
+.deco-portaltrace { border-radius: 50%; background: radial-gradient(ellipse at 50% 90%, rgba(95, 227, 255, .55), transparent 65%), radial-gradient(circle, rgba(123, 63, 143, .35), transparent 70%); animation: voice 1.2s ease-in-out infinite alternate; }
+
+/* =========================================================
+   LABORATOIRE SECRET
+   ========================================================= */
+#game[data-zone="zone-lab"] { background: linear-gradient(#030716, #0B1230 60%, #14224F); }
+#game[data-zone="zone-lab"] .bg-far { background: radial-gradient(circle 2px at 30px 40px, rgba(95, 227, 255, .6) 0 96%, transparent) 0 0 / 140px 110px; }
+#game[data-zone="zone-lab"] .bg-mid, #game[data-zone="zone-lab"] .bg-near { background: none; animation: none; }
+.deco-labwall {
+  z-index: -3 !important;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 196px, rgba(95, 227, 255, .12) 196px 200px),
+    radial-gradient(ellipse 160px 380px at 1770px 100%, rgba(95, 227, 255, .18), transparent 70%),
+    linear-gradient(#0B1230, #14224F);
+}
+.zone.is-awake .deco-labwall { background: repeating-linear-gradient(90deg, transparent 0 196px, rgba(95, 227, 255, .2) 196px 200px), radial-gradient(ellipse 260px 460px at 1770px 100%, rgba(95, 227, 255, .45), transparent 70%), linear-gradient(#0B1230, #1A2C66); }
+.g-platform.is-ground.is-labfloor { background: repeating-linear-gradient(90deg, #1A2350 0 78px, #5FE3FF 78px 80px); border-top-color: #5FE3FF; box-shadow: 0 -6px 24px rgba(95, 227, 255, .35); }
+#zone-lab .deco-crt::before { background: radial-gradient(circle at 40% 35%, #7FE9FF, #0B3A5A); animation: crt 2.2s steps(3) infinite; }
+@keyframes crt { 40% { opacity: .5; } }
+.deco-capsule {
+  border-radius: 130px 130px 10px 10px; border: 5px solid rgba(95, 227, 255, .6);
+  background: linear-gradient(90deg, rgba(95, 227, 255, .06), rgba(95, 227, 255, .2) 40%, rgba(255, 255, 255, .3) 46%, rgba(95, 227, 255, .08) 55%);
+  box-shadow: 0 0 40px rgba(95, 227, 255, .3), inset 0 0 40px rgba(95, 227, 255, .2);
+}
+.zone.is-awake .deco-capsule { box-shadow: 0 0 80px rgba(95, 227, 255, .7), inset 0 0 60px rgba(95, 227, 255, .4); }
+.g-text-platform.is-log { background: #0B1230; color: #9FE8FF; border-color: #5FE3FF; border-top-color: #5FE3FF; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }

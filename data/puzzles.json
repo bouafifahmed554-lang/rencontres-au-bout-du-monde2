@@ -1,0 +1,74 @@
+[
+  {
+    "id": "p-z1",
+    "zone": 1,
+    "question": "En quelle année l'App Store a-t-il ouvert ses portes ?",
+    "answers": ["2008", "deux mille huit", "deux-mille-huit"],
+    "hint": "Cherche la carte sur les applications.",
+    "card_id": "z1-app-store"
+  },
+  {
+    "id": "p-z2",
+    "zone": 2,
+    "question": "Sur quoi le robot Philae s'est-il posé en 2014 ?",
+    "answers": ["comète", "comete", "une comète", "une comete", "la comète", "la comete", "67p", "tchouri"],
+    "hint": "Un objet glacé qui voyage dans l'espace.",
+    "card_id": "z2-philae"
+  },
+  {
+    "id": "p-z3",
+    "zone": 3,
+    "question": "Combien d'Objectifs de développement durable l'ONU a-t-elle fixés ?",
+    "answers": ["17", "dix-sept", "dix sept", "dixsept"],
+    "hint": "Le nombre est dans le titre de la carte.",
+    "card_id": "z3-odd"
+  },
+  {
+    "id": "p-z4",
+    "zone": 4,
+    "question": "Quel dispositif a livré ses premiers vaccins au Ghana en 2021 ?",
+    "answers": ["covax", "le covax"],
+    "hint": "Un mot de 5 lettres qui commence par CO.",
+    "card_id": "z4-covax"
+  },
+  {
+    "id": "p-z5",
+    "zone": 5,
+    "question": "Quelle IA prédit la forme des protéines (Nobel de chimie 2024) ?",
+    "answers": ["alphafold", "alpha fold", "alpha-fold"],
+    "hint": "Son nom commence par la première lettre grecque.",
+    "card_id": "z5-alphafold"
+  },
+  {
+    "id": "p-z6-paix",
+    "zone": 6,
+    "question": "PAIX : quel mot a remplacé la rivalité dans les villes de 2046 ?",
+    "answers": ["coopération", "cooperation", "la coopération", "la cooperation"],
+    "hint": "Travailler ensemble, main dans la main.",
+    "card_id": "z6-villes-reconstruites"
+  },
+  {
+    "id": "p-z6-planete",
+    "zone": 6,
+    "question": "PLANÈTE : qu'est-ce qui est redevenu respirable en 2046 ?",
+    "answers": ["air", "l'air", "l air", "lair"],
+    "hint": "On le respire sans le voir.",
+    "card_id": "z6-air-respirable"
+  },
+  {
+    "id": "p-z6-intelligence",
+    "zone": 6,
+    "question": "INTELLIGENCE : en 2046, l'IA est au service de qui ?",
+    "answers": ["tous", "de tous", "tout le monde", "tout le monde !"],
+    "hint": "Personne n'est oublié.",
+    "card_id": "z6-ia-pour-tous"
+  },
+  {
+    "id": "p-labo",
+    "zone": 6,
+    "question": "CODE SECRET (4 chiffres) : l'année où le voyageur a disparu.",
+    "answers": ["2026"],
+    "hint": "Relis la légende du portail… et pense à la photo du musée.",
+    "card_id": "z6-voyage-temporel"
+  }
+]

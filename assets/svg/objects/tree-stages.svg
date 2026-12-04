@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute">
+<title>Plante et arbre, trois époques</title>
+<!-- Choix : feuilles en écusson (pointe vers la tige), ruban rouge #E63A3F noué (délavé en 2026/2046), losange 5 parts doré dans les racines. -->
+<defs>
+<radialGradient id="tr-glow"><stop offset="0" stop-color="#FFC94A" stop-opacity=".95"/><stop offset="1" stop-color="#FFC94A" stop-opacity="0"/></radialGradient>
+<g id="tr-leaf"><path d="M0 0C-4 -2 -9 -7 -9 -13C-9 -18 -6 -20 0 -20C6 -20 9 -18 9 -13C9 -7 4 -2 0 0Z"/><path d="M0 -2V-16" fill="none" stroke="#1E1B3A" stroke-opacity=".35" stroke-width="1.1" stroke-linecap="round"/></g>
+<g id="tr-rib"><path d="M0 0C-6 -5 -10 -1 -8 2C-6 4 -2 2 0 0ZM0 0C6 -5 10 -1 8 2C6 4 2 2 0 0ZM0 0L-3 9L0 7.5L3 9Z" fill="#E63A3F" stroke="#1E1B3A" stroke-width="1" stroke-linejoin="round"/></g>
+<g id="tr-sym" fill="none" stroke="#F2D27A" stroke-width=".9" stroke-linejoin="round" stroke-linecap="round"><path d="M0 -6L6 0L0 6L-6 0Z"/><path d="M0 0V-6M0 0L4.54 -1.48M0 0L2.53 3.47M0 0L-2.53 3.47M0 0L-4.54 -1.48"/></g>
+<g id="tr-plant"><path d="M40 70C40 60 42 52 40 40" fill="none" stroke="#1E1B3A" stroke-width="5.6" stroke-linecap="round"/><path d="M40 70C40 60 42 52 40 40" fill="none" stroke="#3E8C4F" stroke-width="3.4" stroke-linecap="round"/>
+<use href="#tr-leaf" transform="translate(40.5 49) rotate(-58) scale(.85)" fill="#3FA865" stroke="#1E1B3A" stroke-width="1.5" stroke-linejoin="round"/>
+<use href="#tr-leaf" transform="translate(41 53) rotate(58) scale(.85)" fill="#3FA865" stroke="#1E1B3A" stroke-width="1.5" stroke-linejoin="round"/>
+<use href="#tr-leaf" transform="translate(40 41)" fill="#3FA865" stroke="#1E1B3A" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="36.5" y="58" width="7" height="3.6" rx="1" fill="#E63A3F" stroke="#1E1B3A" stroke-width="1"/><use href="#tr-rib" transform="translate(42.5 59.8) scale(.6)"/></g>
+<g id="tr-soilbase"><path d="M4 72H76L72 108Q40 118 8 108Z" fill="#8A5A2B" stroke="#1E1B3A" stroke-width="2.5" stroke-linejoin="round"/><path d="M3 72H77" stroke="#5FA84A" stroke-width="5" stroke-linecap="round"/></g>
+<path id="tr-roots" d="M40 72C38 82 32 86 26 92M40 72C42 82 50 86 55 94M40 72V86C40 92 38 98 36 104" fill="none" stroke="#5C3A1E" stroke-width="2.2" stroke-linecap="round"/>
+</defs>
+
+<symbol id="plant-sprout" viewBox="0 0 80 120"><title>Jeune pousse, carte cachée dans les racines</title>
+<use href="#tr-soilbase"/><ellipse cx="40" cy="92" rx="15" ry="10" fill="#4A2E18"/>
+<g id="hidden-map" transform="rotate(-20 40 92)"><rect x="30" y="88" width="20" height="8" rx="4" fill="#EAD9A8" stroke="#1E1B3A" stroke-width="1.2"/><path d="M36 88V96M44 88V96" stroke="#7B3F8F" stroke-width="1.4"/></g>
+<use href="#tr-roots"/><use href="#tr-sym" transform="translate(22 99) scale(1.3)"/><use href="#tr-plant"/></symbol>
+
+<symbol id="plant-planted" viewBox="0 0 80 120"><title>Pousse plantée, terre rebouchée</title>
+<use href="#tr-soilbase"/><use href="#tr-roots"/><use href="#tr-sym" transform="translate(22 99) scale(1.3)"/><use href="#tr-plant"/>
+<path d="M24 72Q40 63 56 72Z" fill="#8A5A2B" stroke="#1E1B3A" stroke-width="2" stroke-linejoin="round"/></symbol>
+
+<symbol id="tree-2026" viewBox="0 0 240 360"><title>Arbre de 2026</title>
+<path d="M0 312H240V360H0Z" fill="#7A5230"/><path d="M0 312H240" stroke="#5FA84A" stroke-width="6"/>
+<circle id="roots-glow" cx="120" cy="338" r="28" fill="url(#tr-glow)"/>
+<g fill="none" stroke-linecap="round"><path d="M112 314C98 326 84 330 62 350M130 314C146 326 162 330 184 348M120 316C121 330 119 342 112 356" stroke="#1E1B3A" stroke-width="7"/><path d="M112 314C98 326 84 330 62 350M130 314C146 326 162 330 184 348M120 316C121 330 119 342 112 356" stroke="#C48A52" stroke-width="3.6"/></g>
+<use href="#tr-sym" transform="translate(120 338) scale(2.2)"/>
+<g fill="none" stroke-linecap="round"><path d="M110 190C90 170 76 150 64 128M134 180C152 160 166 142 178 120M120 150V84" stroke="#1E1B3A" stroke-width="10"/><path d="M110 190C90 170 76 150 64 128M134 180C152 160 166 142 178 120M120 150V84" stroke="#8F6137" stroke-width="6.4"/></g>
+<path d="M98 316C108 262 104 210 108 150L136 150C140 210 136 262 144 316Z" fill="#8F6137" stroke="#1E1B3A" stroke-width="3" stroke-linejoin="round"/>
+<path d="M118 304V250M126 290V220M116 200V170" stroke="#5C3A1E" stroke-width="2" stroke-linecap="round" fill="none"/>
+<g fill="#3FA865" stroke="#1E1B3A" stroke-width="1.4" stroke-linejoin="round">
+<use href="#tr-leaf" transform="translate(56 126) rotate(-80) scale(2.2)" fill="#2F8F55"/><use href="#tr-leaf" transform="translate(184 124) rotate(80) scale(2.2)" fill="#2F8F55"/>
+<use href="#tr-leaf" transform="translate(78 128) rotate(-100) scale(2.4)"/><use href="#tr-leaf" transform="translate(162 128) rotate(100) scale(2.4)"/>
+<use href="#tr-leaf" transform="translate(68 100) rotate(-65) scale(2.4)"/><use href="#tr-leaf" transform="translate(172 100) rotate(65) scale(2.4)"/>
+<use href="#tr-leaf" transform="translate(96 138) rotate(-120) scale(2.2)" fill="#2F8F55"/><use href="#tr-leaf" transform="translate(144 138) rotate(120) scale(2.2)" fill="#2F8F55"/>
+<use href="#tr-leaf" transform="translate(92 78) rotate(-35) scale(2.4)"/><use href="#tr-leaf" transform="translate(148 78) rotate(35) scale(2.4)"/>
+<use href="#tr-leaf" transform="translate(100 104) rotate(-20) scale(2.4)" fill="#57BF7A"/><use href="#tr-leaf" transform="translate(140 104) rotate(20) scale(2.4)" fill="#57BF7A"/>
+<use href="#tr-leaf" transform="translate(120 72) scale(2.4)" fill="#57BF7A"/><use href="#tr-leaf" transform="translate(120 104) scale(2.2)"/></g>
+<g opacity=".75"><rect x="104" y="234" width="36" height="9" rx="2" fill="#E63A3F" stroke="#1E1B3A" stroke-width="1.6"/><use href="#tr-rib" transform="translate(141 240) scale(1.5)"/></g></symbol>
+
+<symbol id="tree-2046" viewBox="0 0 240 360"><title>Arbre de 2046, vieux et desséché</title>
+<path d="M0 312H240V360H0Z" fill="#6B4A2F"/><path d="M0 312H240" stroke="#8A8F5A" stroke-width="5"/>
+<circle id="roots-glow-2046" cx="120" cy="338" r="24" fill="url(#tr-glow)" opacity=".5"/>
+<g fill="none" stroke-linecap="round"><path d="M106 316C90 328 74 330 52 352M146 316C160 326 178 330 196 350M126 318C127 332 124 344 116 358" stroke="#1E1B3A" stroke-width="9"/><path d="M106 316C90 328 74 330 52 352M146 316C160 326 178 330 196 350M126 318C127 332 124 344 116 358" stroke="#A8744A" stroke-width="5"/></g>
+<use href="#tr-sym" transform="translate(120 338) scale(2.2)" opacity=".8"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M106 180C84 160 70 140 56 110M60 130L40 118M70 142L46 150M138 170C158 150 172 130 186 104M178 120L200 112M166 138L192 142M122 130C118 106 116 86 106 60M112 90L134 70" stroke="#1E1B3A" stroke-width="9"/><path d="M106 180C84 160 70 140 56 110M60 130L40 118M70 142L46 150M138 170C158 150 172 130 186 104M178 120L200 112M166 138L192 142M122 130C118 106 116 86 106 60M112 90L134 70" stroke="#7A5A3A" stroke-width="5"/></g>
+<path d="M88 318C104 270 92 220 104 170C98 150 100 140 108 126L140 130C146 150 142 164 138 180C150 226 134 280 156 318Z" fill="#7A5A3A" stroke="#1E1B3A" stroke-width="3" stroke-linejoin="round"/>
+<path d="M112 300V240M124 285L120 215M132 250V190M110 190L114 150" stroke="#4A3220" stroke-width="2" stroke-linecap="round" fill="none"/><ellipse cx="118" cy="205" rx="6" ry="10" fill="#2B1C10"/>
+<g fill="#B08D57" stroke="#1E1B3A" stroke-width="1.4" stroke-linejoin="round">
+<use href="#tr-leaf" transform="translate(46 150) rotate(-110) scale(1.8)"/><use href="#tr-leaf" transform="translate(200 112) rotate(90) scale(1.8)"/><use href="#tr-leaf" transform="translate(56 110) rotate(-40) scale(2)" fill="#8E9A4E"/><use href="#tr-leaf" transform="translate(186 104) rotate(40) scale(2)" fill="#8E9A4E"/><use href="#tr-leaf" transform="translate(106 60) rotate(-10) scale(2)"/><use href="#tr-leaf" transform="translate(134 70) rotate(50) scale(1.8)" fill="#8E9A4E"/>
+<use href="#tr-leaf" transform="translate(70 304) rotate(70) scale(1.3)"/><use href="#tr-leaf" transform="translate(172 306) rotate(-60) scale(1.3)"/></g>
+<g opacity=".6"><rect x="102" y="236" width="40" height="9" rx="2" fill="#B9777B" stroke="#1E1B3A" stroke-width="1.6"/><path d="M142 240L152 246L148 250L156 256" fill="none" stroke="#B9777B" stroke-width="3" stroke-linecap="round"/></g></symbol>
+</svg>

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "z1-twitter",
+    "zone": 1,
+    "year": 2006,
+    "title": "Twitter : tout dire en 140 caractères",
+    "text": "Le 21 mars 2006, le tout premier message est publié sur Twitter. Le service ouvre au public en juillet 2006 : chacun peut partager une info en 140 caractères maximum.",
+    "why": "Partager une information avec le monde entier devient possible en quelques secondes.",
+    "source_name": "Wikipedia (EN) – History of Twitter",
+    "source_url": "https://en.wikipedia.org/wiki/History_of_Twitter",
+    "confidence": "vérifié",
+    "note": ""
+  },
+  {
+    "id": "z1-wikipedia",
+    "zone": 1,
+    "year": 2006,
+    "title": "Wikipédia : 1 million d'articles",
+    "text": "Le 1er mars 2006, la version anglaise de Wikipédia dépasse 1 million d'articles, tous écrits et corrigés gratuitement par des bénévoles du monde entier.",
+    "why": "Le savoir est partagé gratuitement, par tous et pour tous.",
+    "source_name": "Wikipedia (EN) – English Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/English_Wikipedia",
+    "confidence": "vérifié",
+    "note": ""
+  },
+  {
+    "id": "z1-iphone",
+    "zone": 1,
+    "year": 2007,
+    "title": "Le premier iPhone",
+    "text": "Présenté le 9 janvier 2007 et vendu dès le 29 juin 2007 aux États-Unis, le premier iPhone réunit téléphone, internet et musique dans un seul écran tactile.",
+    "why": "Internet tient désormais dans la poche : l'information devient accessible partout.",
+    "source_name": "Wikipedia (EN) – iPhone (1st generation)",
+    "source_url": "https://en.wikipedia.org/wiki/IPhone_(1st_generation)",
+    "confidence": "vérifié",
+    "note": ""
+  },
+  {
+    "id": "z1-app-store",
+    "zone": 1,
+    "year": 2008,
+    "title": "L'App Store ouvre ses portes",
+    "text": "Le 10 juillet 2008, Apple ouvre l'App Store avec environ 500 applications. Des développeurs du monde entier peuvent créer et partager leurs propres outils.",
+    "why": "N'importe qui peut inventer une application utile et la proposer à des millions de gens.",
+    "source_name": "Wikipedia (EN) – App Store (Apple)",
+    "source_url": "https://en.wikipedia.org/wiki/App_Store_(Apple)",
+    "confidence": "vérifié",
+    "note": ""
+  },
+  {
+    "id": "z1-khan-academy",
+    "zone": 1,
+    "year": 2008,
+    "title": "Khan Academy, l'école en ligne",
+    "text": "En 2008, Salman Khan crée la Khan Academy, une association qui propose des cours en vidéo et des exercices gratuits en ligne, en maths, en sciences et dans bien d'autres matières.",
+    "why": "Apprendre gratuitement devient possible pour tout élève qui a accès à internet.",
+    "source_name": "Wikipedia (EN) – Khan Academy",
+    "source_url": "https://en.wikipedia.org/wiki/Khan_Academy",
+    "confidence": "vérifié",
+    "note": ""
+  },
+  {
+    "id": "z2-higgs",
+    "zone": 2,
+    "year": 2012,
+    "title": "Le boson de Higgs découvert",
+    "text": "Le 4 juillet 2012, le CERN annonce la découverte du boson de Higgs, une particule imaginée dès 1964. Des milliers de chercheurs venus de nombreux pays ont travaillé ensemble.",
+    "why": "Une énigme vieille de près de 50 ans résolue grâce à la coopération scientifique mondiale.",
+    "source_name": "CERN – Le boson de Higgs",
+    "source_url": "https://home.cern/fr/science/physics/higgs-boson",
+    "confidence": "vérifié",
+    "note": ""
+  },
+  {
+    "id": "z2-crispr",
+    "zone": 2,
+    "year": 2012,
+    "title": "CRISPR, les ciseaux génétiques",
+    "text": "En juin 2012, Emmanuelle Charpentier et Jennifer Doudna publient la méthode CRISPR-Cas9, qui permet de modifier l'ADN avec une grande précision.",
+    "why": "Un outil qui ouvre la voie à de nouveaux traitements contre des maladies génétiques.",
+    "source_name": "Prix Nobel – Chimie 2020, communiqué",
+    "source_url": "https://www.nobelprize.org/prizes/chemistry/2020/press-release/",
+    "confidence": "vérifié",
+    "note": "Les deux chercheuses ont reçu le prix Nobel de chimie en 2020 (période de la zone 4)."
+  },
+  {
+    "id": "z2-curiosity",
+    "zone": 2,
+    "year": 2012,
+    "title": "Le robot Curiosity se pose sur Mars",
+    "text": "Le 6 août 2012, le robot Curiosity de la NASA se pose sur Mars. Ce laboratoire sur roues étudie les roches pour savoir si la planète a pu accueillir la vie.",
+    "why": "Un exploit de robotique qui aide à comprendre l'histoire de notre système solaire.",
+    "source_name": "NASA – Mars Science Laboratory: Curiosity",
+    "source_url": "https://science.nasa.gov/mission/msl-curiosity/",
+    "confidence": "vérifié",
+    "note": ""
+  },
+  {
+    "id": "z2-philae",
+    "zone": 2,
+    "year": 2014,
+    "title": "Philae se pose sur une comète",
+    "text": "Le 12 novembre 2014, le robot Philae, largué par la sonde Rosetta de l'ESA, se pose sur la comète 67P, surnommée « Tchouri », après un voyage de 10 ans dans l'espace.",
+    "why": "Une première mondiale : se poser sur une comète, grâce à une coopération européenne.",
+    "source_name": "ESA – Rosetta",
+    "source_url": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta",
+    "confidence": "vérifié",
+    "note": ""
+  },
+  {
+    "id": "z2-ondes-gravitationnelles",
+    "zone": 2,
+    "year": 2015,
+    "title": "Les ondes gravitationnelles captées",
+    "text": "Le 14 septembre 2015, les détecteurs LIGO captent pour la première fois des ondes gravitationnelles, prévues par Einstein en 1916. Plus de 1 000 chercheurs y ont contribué.",
+    "why": "Une nouvelle façon d'écouter l'Univers, née du travail de chercheurs de nombreux pays.",
+    "source_name": "Wikipedia (EN) – First observation of gravitational waves",
+    "source_url": "https://en.wikipedia.org/wiki/First_observation_of_gravitational_waves",
+    "confidence": "vérifié",
+    "note": "Détection en 2015, découverte annoncée le 11 février 2016."
+  }
+]

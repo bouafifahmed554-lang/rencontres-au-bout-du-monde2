@@ -1,0 +1,414 @@
+/* css/zones/zones-present.css : décors 2026 (rue, musée, Antarctique, clairière)
+   Zones : #zone-museum-in, #zone-antarctica, #zone-planting, #zone-museum-out.
+
+   Choix :
+   - Structure de chaque zone = fond de .zone + ::before (z -3) + ::after (z -2).
+     Les .deco-xxx (z -1, non solides) sont des accessoires optionnels posés par le HTML.
+   - Les couches .bg-far/.bg-mid/.bg-near sont des motifs répétés ; leur contenu change
+     selon l'époque (#game.era-2026) puis selon la zone active via :has()
+     (Chrome 105+, Safari 15.4+, Firefox 121+ ; sinon on garde le décor d'époque).
+   - Sol de jeu = dalle de 80px (var(--ground)), les décors s'y posent.
+   - Décors volontairement pâles / peu contrastés pour laisser lire le gameplay.
+
+   Accessoires attendus dans le HTML (tous aria-hidden="true") :
+     <div class="deco-tree" style="left:300px"></div>
+     <div class="deco-pedestal" style="left:1500px"></div>
+     <div class="deco-spot" style="left:1450px"></div>
+     <div class="deco-frame" style="left:1900px;top:180px"></div>
+     <div class="deco-snow"></div>                       (zone-antarctica, plein écran de zone)
+     <div class="deco-soil" style="left:1100px;width:360px"></div>   (zone-planting)
+*/
+
+:root {
+  --d-lav-1: #F4F1FB;
+  --d-lav-2: #E3DDF2;
+  --d-lav-3: #CFC6E6;
+  --d-sky-far: #C5CFEC;
+  --d-sky-mid: #BAC5E8;
+  --d-green-1: #BFE3BC;
+  --d-green-2: #8FC79B;
+  --d-green-3: #6FA77C;
+  --d-wood: #B58A63;
+  --d-ice-1: #E3EEF8;
+  --d-ice-2: #BFD6EE;
+  --d-ice-3: #93B2DA;
+  --d-sea: #7FA6DE;
+}
+
+/* =========================================================
+   1. COUCHES DE PARALLAXE PAR ÉPOQUE : 2026
+   (rue, clairière, extérieur du musée ; l'Antarctique les remplace plus bas)
+   ========================================================= */
+
+/* Loin : silhouettes de ville pâles */
+#game.era-2026 .bg-far {
+  background:
+    linear-gradient(90deg, transparent 0 60px,  var(--d-sky-far) 60px 150px,  transparent 150px) left bottom / 760px 260px repeat-x,
+    linear-gradient(90deg, transparent 0 210px, #BEC8E8 210px 300px,           transparent 300px) left bottom / 760px 340px repeat-x,
+    linear-gradient(90deg, transparent 0 380px, var(--d-sky-far) 380px 500px,  transparent 500px) left bottom / 760px 220px repeat-x,
+    linear-gradient(90deg, transparent 0 560px, #BEC8E8 560px 650px,           transparent 650px) left bottom / 760px 300px repeat-x;
+}
+
+/* Milieu : rangée d'arbres arrondis */
+#game.era-2026 .bg-mid {
+  background:
+    radial-gradient(circle 66px at 160px 78px, #A9CFB2 0 96%, transparent 100%) left bottom / 320px 200px repeat-x,
+    radial-gradient(circle 44px at 42px 118px, #B7D9BC 0 96%, transparent 100%) left bottom / 320px 200px repeat-x,
+    linear-gradient(90deg, transparent 0 152px, #B3A5A8 152px 168px, transparent 168px) left bottom / 320px 70px repeat-x;
+}
+
+/* Près : haies basses, posées sur le sol */
+#game.era-2026 .bg-near {
+  background:
+    radial-gradient(ellipse 70px 30px at 70px 34px, #A7D3A6 0 96%, transparent 100%) left 0 bottom var(--ground) / 140px 40px repeat-x,
+    radial-gradient(ellipse 50px 22px at 40px 26px, #B7DFB3 0 96%, transparent 100%) left 60px bottom var(--ground) / 260px 32px repeat-x;
+}
+
+/* ---------- Clairière : lumière dorée de fin de journée ---------- */
+#game:has(#zone-planting.is-active) {
+  background: linear-gradient(#F7D9A0 0%, #FBE8C6 55%, #FFF6E4);
+}
+#game:has(#zone-planting.is-active) .bg-far {
+  background:
+    radial-gradient(ellipse 260px 120px at 50% 100%, #E6D8B0 0 97%, transparent 100%) left bottom / 520px 170px repeat-x,
+    radial-gradient(ellipse 340px 150px at 50% 100%, #EBDDB8 0 97%, transparent 100%) left bottom / 700px 220px repeat-x;
+}
+#game:has(#zone-planting.is-active) .bg-mid {
+  background:
+    radial-gradient(circle 70px at 160px 82px, #C4D49E 0 96%, transparent 100%) left bottom / 360px 210px repeat-x,
+    radial-gradient(circle 46px at 40px 124px, #D2DDAE 0 96%, transparent 100%) left bottom / 360px 210px repeat-x,
+    linear-gradient(90deg, transparent 0 151px, #BFA58A 151px 169px, transparent 169px) left bottom / 360px 70px repeat-x;
+}
+#game:has(#zone-planting.is-active) .bg-near {
+  background:
+    radial-gradient(circle 3px at 24px 10px, var(--kps-red) 0 96%, transparent 100%) left 0 bottom var(--ground) / 170px 30px repeat-x,
+    radial-gradient(circle 3px at 96px 16px, var(--beak) 0 96%, transparent 100%) left 0 bottom var(--ground) / 210px 30px repeat-x,
+    radial-gradient(ellipse 36px 16px at 36px 24px, #A9CF8F 0 96%, transparent 100%) left 0 bottom var(--ground) / 90px 28px repeat-x;
+}
+
+/* ---------- Extérieur du musée, 20 ans plus tard : ciel plus chaud ---------- */
+#game:has(#zone-museum-out.is-active) {
+  background: linear-gradient(#BFD0F0, #F3E3EA 65%, #F9E7D0);
+}
+
+/* ---------- Antarctique : 3 plans de montagnes, mer, glaciers ---------- */
+#game:has(#zone-antarctica.is-active) {
+  background: linear-gradient(#B8CDF0, #DCE9F8 55%, #F7F8FC);
+}
+/* Choix : chaque montagne = 2 rampes (montée + descente) répétées ; la bande claire
+   au bord de la pente figure la neige sur l'arête. */
+#game:has(#zone-antarctica.is-active) .bg-far {
+  background:
+    /* plan 2 */
+    linear-gradient(to top left,  #A9BEE0 0 40%, #F4F8FD 40% 50%, transparent 50%) left bottom / 300px 230px repeat-x,
+    linear-gradient(to top right, #A9BEE0 0 40%, #F4F8FD 40% 50%, transparent 50%) left bottom / 300px 230px repeat-x,
+    /* plan 1 : le plus loin, le plus pâle */
+    linear-gradient(to top left,  #CAD8EE 0 40%, #FFFFFF 40% 50%, transparent 50%) left bottom / 460px 340px repeat-x,
+    linear-gradient(to top right, #CAD8EE 0 40%, #FFFFFF 40% 50%, transparent 50%) left bottom / 460px 340px repeat-x;
+}
+#game:has(#zone-antarctica.is-active) .bg-mid {
+  background:
+    /* glaciers au bord de l'eau */
+    linear-gradient(90deg, transparent 0 80px,  #D8EAF6 80px 260px,  transparent 260px) left 0 bottom var(--ground) / 900px 120px repeat-x,
+    linear-gradient(90deg, transparent 0 520px, #E6F1FA 520px 780px, transparent 780px) left 0 bottom var(--ground) / 900px 80px repeat-x,
+    linear-gradient(90deg, transparent 0 80px,  #B9D6EC 80px 260px,  transparent 260px) left 0 bottom var(--ground) / 900px 26px repeat-x,
+    /* mer : reflets puis aplat */
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .35) 0 18px, transparent 18px 60px) left 0 bottom calc(var(--ground) + 40px) / 100% 3px no-repeat,
+    linear-gradient(#8FB0E6, var(--d-sea)) left 0 bottom var(--ground) / 100% 92px no-repeat,
+    /* plan 3 : montagnes derrière la mer */
+    linear-gradient(to top left,  #8FA8D4 0 40%, #EAF2FB 40% 50%, transparent 50%) left 0 bottom var(--ground) / 380px 240px repeat-x,
+    linear-gradient(to top right, #8FA8D4 0 40%, #EAF2FB 40% 50%, transparent 50%) left 0 bottom var(--ground) / 380px 240px repeat-x;
+}
+#game:has(#zone-antarctica.is-active) .bg-near {
+  background:
+    radial-gradient(ellipse 120px 30px at 50% 100%, #FFFFFF 0 96%, transparent 100%) left 0 bottom calc(var(--ground) - 6px) / 380px 40px repeat-x,
+    radial-gradient(ellipse 80px 20px at 50% 100%, var(--d-ice-1) 0 96%, transparent 100%) left 120px bottom calc(var(--ground) - 6px) / 260px 28px repeat-x;
+}
+
+/* =========================================================
+   2. ZONES : structure (fond + ::before + ::after)
+   ========================================================= */
+#zone-museum-in::before, #zone-museum-in::after,
+#zone-museum-out::before, #zone-museum-out::after,
+#zone-antarctica::before, #zone-antarctica::after,
+#zone-planting::before, #zone-planting::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+#zone-museum-in::before, #zone-museum-out::before,
+#zone-antarctica::before, #zone-planting::before { z-index: -3; }
+#zone-museum-in::after, #zone-museum-out::after,
+#zone-antarctica::after, #zone-planting::after { z-index: -2; }
+
+/* ---------- Rue (museum-in et museum-out) : le trottoir est le fond de la zone ---------- */
+#zone-museum-in, #zone-museum-out {
+  background:
+    linear-gradient(#FFFFFF, #FFFFFF) left 0 bottom calc(var(--ground) + 46px) / 100% 4px no-repeat,
+    repeating-linear-gradient(90deg, rgba(30, 27, 58, .10) 0 2px, transparent 2px 80px) left 0 bottom var(--ground) / 100% 46px no-repeat,
+    linear-gradient(#D9D6E6, #C8C4DB) left 0 bottom var(--ground) / 100% 46px no-repeat;
+}
+
+/* Façade du musée : fronton (clip-path), colonnes, frise, porte ouverte à droite.
+   Même position dans les deux zones pour que le lieu soit reconnu. */
+#zone-museum-in::after, #zone-museum-out::after {
+  left: 640px;
+  width: 520px;
+  top: 150px;
+  bottom: var(--ground);
+  clip-path: polygon(0 14%, 50% 0, 100% 14%, 100% 59.2%, 76.9% 59.2%, 76.9% 100%, 0 100%);
+  padding-top: 70px;
+  text-align: center;
+  font: 800 15px/22px var(--font-ui);
+  letter-spacing: .5em;
+  color: #9A93C4;
+  content: "MUSÉE";
+  content: "MUSÉE" / "";
+  background:
+    var(--facade-ivy, linear-gradient(transparent, transparent)),
+    linear-gradient(#CFC8E3, #CFC8E3) left bottom / 100% 12px no-repeat,
+    repeating-linear-gradient(90deg, #FFFFFF 0 14px, #E4DFF1 14px 20px, transparent 20px 70px) left 24px bottom 0 / 330px 80% no-repeat,
+    linear-gradient(#DCD6EE, #DCD6EE) left 0 top 70px / 100% 22px no-repeat,
+    linear-gradient(#F1EEFA, #DDD8EE);
+}
+
+/* ---------- museum-in : intérieur (à partir de x = 1100) ---------- */
+#zone-museum-in::before {
+  left: 1100px;
+  right: 0;
+  top: 0;
+  bottom: var(--ground);
+  background:
+    linear-gradient(var(--d-lav-3), var(--d-lav-3)) left 0 bottom 52px / 100% 6px no-repeat,                 /* plinthe */
+    repeating-linear-gradient(90deg, rgba(30, 27, 58, .14) 0 2px, transparent 2px 64px) left 0 bottom 0 / 100% 52px no-repeat,   /* lames de parquet */
+    repeating-linear-gradient(0deg, rgba(30, 27, 58, .10) 0 2px, transparent 2px 17px) left 0 bottom 0 / 100% 52px no-repeat,
+    linear-gradient(#D9B98A, #C79F6C) left 0 bottom 0 / 100% 52px no-repeat,                                  /* parquet */
+    linear-gradient(var(--d-lav-2), var(--d-lav-2)) left 0 bottom 58px / 100% 110px no-repeat,               /* lambris */
+    linear-gradient(var(--d-lav-3), var(--d-lav-3)) left 0 top 0 / 100% 36px no-repeat,                      /* corniche */
+    repeating-linear-gradient(90deg, transparent 0 238px, rgba(30, 27, 58, .06) 238px 242px),               /* moulures */
+    linear-gradient(var(--d-lav-1), #E9E4F5);
+}
+
+/* ---------- museum-out : même rue, plus mature (lierre, voisin moderne) ---------- */
+#zone-museum-out {
+  --facade-ivy:
+    radial-gradient(ellipse 80px 150px at 0% 100%, #8FC79B 0 96%, transparent 100%) left bottom / 160px 230px no-repeat,
+    radial-gradient(ellipse 60px 120px at 100% 100%, #7FB98F 0 96%, transparent 100%) right bottom / 140px 190px no-repeat;
+}
+#zone-museum-out::before {
+  left: 1500px;
+  width: 760px;
+  top: 240px;
+  bottom: var(--ground);
+  border-radius: 6px 6px 0 0;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 26px, #C3CDEA 26px 60px) left bottom / 100% 100%,   /* rangées (cache les interstices) */
+    repeating-linear-gradient(90deg, transparent 0 14px, #E4EAF8 14px 54px, transparent 54px 80px),  /* fenêtres */
+    #C3CDEA;
+}
+
+/* ---------- Antarctique : banquise ---------- */
+#zone-antarctica::before {
+  left: 0;
+  right: 0;
+  bottom: var(--ground);
+  height: 44px;
+  background:
+    radial-gradient(ellipse 90px 14px at 50% 100%, #FFFFFF 0 96%, transparent 100%) left top / 220px 16px repeat-x,
+    repeating-linear-gradient(100deg, transparent 0 140px, rgba(147, 178, 218, .45) 140px 142px, transparent 142px 300px) left bottom / 100% 30px no-repeat,
+    linear-gradient(#FFFFFF, var(--d-ice-1)) left bottom / 100% 34px no-repeat;
+}
+/* lueur du soleil bas */
+#zone-antarctica::after {
+  inset: 0;
+  background: radial-gradient(circle at 80% 22%, rgba(255, 246, 214, .75), rgba(255, 246, 214, 0) 22%);
+}
+
+/* ---------- Clairière : herbe + rayons de soleil ---------- */
+#zone-planting::before {
+  left: 0;
+  right: 0;
+  bottom: var(--ground);
+  height: 70px;
+  background:
+    radial-gradient(ellipse 160px 30px at 50% 100%, #A7D3A6 0 96%, transparent 100%) left top / 300px 40px repeat-x,
+    linear-gradient(#9CCB9A, #86BB92) left bottom / 100% 32px no-repeat;
+}
+#zone-planting::after {
+  inset: 0;
+  background:
+    radial-gradient(ellipse 420px 60px at 46% calc(100% - var(--ground)), rgba(255, 232, 160, .55), transparent 70%),
+    repeating-conic-gradient(from 195deg at 88% -8%, rgba(255, 232, 160, .38) 0 5deg, transparent 5deg 15deg);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(#000 0, transparent 90%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(#000 0, transparent 90%);
+  mask-composite: intersect;
+}
+
+/* =========================================================
+   3. ACCESSOIRES .deco-xxx (non solides)
+   ========================================================= */
+
+/* Arbre stylisé : tronc (::before) + feuillage à lobes (::after) */
+.deco-tree {
+  --leaf-1: #BFE3BC;
+  --leaf-2: #8FC79B;
+  --leaf-3: #6FA77C;
+  width: 140px;
+  height: 280px;
+  bottom: var(--ground);
+}
+.deco-tree::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 20px;
+  height: 130px;
+  margin-left: -10px;
+  background: linear-gradient(90deg, #A8896C, #8C6F58);
+  border-radius: 8px 8px 0 0;
+}
+.deco-tree::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 190px;
+  border-radius: 50% 50% 46% 46%;
+  background: radial-gradient(circle at 35% 30%, var(--leaf-1), var(--leaf-2) 60%, var(--leaf-3));
+  box-shadow:
+    inset -14px -18px 0 rgba(30, 27, 58, .07),
+    -40px 44px 0 -22px var(--leaf-2),
+    42px 52px 0 -24px var(--leaf-2);
+}
+/* 20 ans plus tard : arbres plus grands, feuillage plus dense */
+#zone-museum-out .deco-tree {
+  --leaf-1: #9CCB9A;
+  --leaf-2: #6FA77C;
+  --leaf-3: #4F8A66;
+  transform: scale(1.4);
+  transform-origin: 50% 100%;
+}
+
+/* Socle de musée (vide) */
+.deco-pedestal {
+  width: 90px;
+  height: 120px;
+  bottom: var(--ground);
+  border-radius: 4px 4px 0 0;
+  background:
+    linear-gradient(#FFFFFF, #E9E4F5) left top / 100% 12px no-repeat,
+    linear-gradient(#CFC8E3, #BDB5DA) left bottom / 100% 14px no-repeat,
+    linear-gradient(90deg, #F1EEFA, #DDD8EE 55%, #CFC8E3);
+  box-shadow: 10px 0 0 rgba(30, 27, 58, .06);
+}
+
+/* Spot lumineux : cône de lumière + lampe */
+.deco-spot {
+  top: 36px;
+  width: 220px;
+  height: 540px;
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+  background: linear-gradient(rgba(255, 246, 206, .55), rgba(255, 246, 206, .06));
+  animation: deco-spot-breathe 6s ease-in-out infinite;
+}
+.deco-spot::before {
+  content: "";
+  position: absolute;
+  left: 38%;
+  top: 0;
+  width: 24%;
+  height: 14px;
+  background: #8C86B5;
+  border-radius: 0 0 8px 8px;
+}
+@keyframes deco-spot-breathe { 50% { opacity: .65; } }
+
+/* Cadre vide au mur : bois, fond pâle, reflet en biais, cartel dessous */
+.deco-frame {
+  width: 120px;
+  height: 150px;
+  border: 10px solid var(--d-wood);
+  border-radius: 3px;
+  background:
+    linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, .8) 40% 48%, transparent 48% 54%, rgba(255, 255, 255, .6) 54% 58%, transparent 58%),
+    #EFEAF8;
+  box-shadow: inset 0 0 0 4px var(--d-lav-2), inset 6px 6px 14px rgba(30, 27, 58, .12), 0 8px 0 rgba(30, 27, 58, .06);
+}
+.deco-frame::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 44px;
+  height: 12px;
+  margin: 20px 0 0 -22px;
+  background: var(--d-lav-3);
+  border-radius: 2px;
+}
+
+/* Neige qui tombe : 3 trames de flocons qui défilent (boucle sans à-coup) */
+.deco-snow {
+  inset: 0;
+  z-index: 4;                /* devant le décor et les plateformes, derrière le joueur */
+  background-image:
+    radial-gradient(circle at 30% 40%, rgba(255, 255, 255, .95) 0 2.5px, rgba(147, 178, 218, .35) 2.5px 3.5px, transparent 4px),
+    radial-gradient(circle at 70% 25%, rgba(255, 255, 255, .85) 0 2px, rgba(147, 178, 218, .30) 2px 3px, transparent 3.5px),
+    radial-gradient(circle at 50% 70%, rgba(255, 255, 255, .9) 0 4px, rgba(147, 178, 218, .30) 4px 5px, transparent 5.5px);
+  background-size: 120px 180px, 90px 140px, 200px 260px;
+  background-position: 0 0, 40px 60px, 100px 30px;
+  animation: deco-snowfall 14s linear infinite;
+}
+@keyframes deco-snowfall {
+  to { background-position: 120px 540px, 130px 620px, 300px 550px; }
+}
+
+/* Terre en coupe : fenêtre devant la dalle de sol, racines + carte cachée.
+   Choix : z-index 2 pour passer devant .g-platform ; le joueur (z 10) reste devant. */
+.deco-soil {
+  z-index: 2;
+  bottom: 0;
+  height: var(--ground);
+  border-top: 8px solid #8FC79B;
+  background:
+    radial-gradient(circle 4px at 18% 40%, #A58B79 0 96%, transparent 100%),
+    radial-gradient(circle 3px at 82% 62%, #A58B79 0 96%, transparent 100%),
+    radial-gradient(circle 5px at 66% 24%, #9A7F70 0 96%, transparent 100%),
+    linear-gradient(#7A5C49 0, #6A4E3E 100%);
+}
+.deco-soil::before {                     /* racines : pivot + 2 branches */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 47%, #E8C79A 47% 53%, transparent 53%) left top / 100% 70% no-repeat,
+    linear-gradient(to top left, transparent calc(50% - 2.5px), #E8C79A calc(50% - 2.5px) calc(50% + 2.5px), transparent calc(50% + 2.5px)) 24% 12% / 26% 42% no-repeat,
+    linear-gradient(to top right, transparent calc(50% - 2.5px), #E8C79A calc(50% - 2.5px) calc(50% + 2.5px), transparent calc(50% + 2.5px)) 52% 12% / 26% 42% no-repeat;
+}
+.deco-soil::after {                      /* la carte, nichée dans les racines */
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  width: 26px;
+  height: 18px;
+  margin-left: -13px;
+  background: linear-gradient(135deg, #FBF6E6, #F2E2B8);
+  border: 2px solid var(--beak);
+  border-radius: 3px;
+  transform: rotate(6deg);
+  box-shadow: 0 0 14px 3px rgba(242, 163, 58, .65);
+  animation: deco-card-glow 3s ease-in-out infinite;
+}
+@keyframes deco-card-glow { 50% { box-shadow: 0 0 6px 1px rgba(242, 163, 58, .35); } }
+
+/* =========================================================
+   4. MOUVEMENT RÉDUIT (préférence système ou bouton du HUD)
+   Choix : la neige reste visible mais figée.
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .deco-snow, .deco-spot, .deco-soil::after { animation: none; }
+}
+#game.reduce-motion .deco-snow,
+#game.reduce-motion .deco-spot,
+#game.reduce-motion .deco-soil::after { animation: none; }

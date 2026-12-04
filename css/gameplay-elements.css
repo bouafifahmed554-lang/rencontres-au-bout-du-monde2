@@ -1,0 +1,440 @@
+/* css/gameplay-elements.css
+   Choix : les étiquettes de balise utilisent ::before (inspecteur seulement) ;
+   aucun autre style n'utilise ::before ici.
+   Limite navigateur : ::before ne s'affiche pas sur img, select, textarea, progress,
+   input[type=range] ; ces éléments reçoivent à la place un contour pointillé cyan. */
+
+/* ---------- Base commune ---------- */
+.g-platform, .g-wall, .g-text-platform, .g-ladder, .g-step, .g-trampoline,
+.g-switch, .g-door, .g-range, .g-select, .g-drawer, .g-bridge, .g-maze,
+.g-pushwall, .g-title, .g-portal-link, .g-collectible, .g-hazard,
+.g-npc, .g-museum-card, .g-dialog {
+  position: absolute;
+  box-sizing: border-box;
+  margin: 0;
+  z-index: 1;               /* toujours devant les décors .deco-* (z-index négatif) */
+}
+
+/* ---------- Focus clavier ---------- */
+.g-platform:focus-visible, .g-wall:focus-visible, .g-text-platform:focus-visible,
+.g-ladder:focus-visible, .g-step:focus-visible, .g-trampoline:focus-visible,
+.g-switch:focus-visible, .g-door:focus-within, .g-range:focus-visible,
+.g-select:focus-visible, .g-drawer:focus-within, .g-bridge:focus-visible,
+.g-maze:focus-visible, .g-pushwall:focus-visible, .g-title:focus-visible,
+.g-portal-link:focus-visible, .g-collectible:focus-visible, .g-hazard:focus-visible,
+.g-npc:focus-visible, .g-museum-card:focus-visible, .g-dialog:focus-visible,
+.g-door input:focus-visible, .g-drawer summary:focus-visible {
+  outline: 4px solid #FFD84D;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 8px var(--ink);
+}
+
+/* ---------- Plateformes ---------- */
+.g-platform {
+  background: linear-gradient(var(--kps-violet), var(--kps-blue));
+  border-top: 8px solid #CFD6FF;
+  border-radius: 10px;
+  box-shadow: 0 10px 0 rgba(30, 27, 58, .45), 0 14px 18px rgba(30, 27, 58, .25);
+}
+
+.g-wall {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 38px, rgba(247, 248, 252, .14) 38px 40px),
+    linear-gradient(90deg, var(--kps-blue), var(--kps-violet));
+  border: 4px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 8px 0 0 rgba(30, 27, 58, .4);
+}
+
+.g-text-platform {
+  background: #FBF6E6;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  line-height: 1.35;
+  padding: 10px 14px;
+  border: 3px solid var(--ink);
+  border-top: 8px solid var(--beak);
+  border-radius: 8px;
+  box-shadow: 0 8px 0 rgba(30, 27, 58, .4);
+  overflow: hidden;
+}
+
+/* ---------- Échelle et marches ---------- */
+.g-ladder {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  background:
+    linear-gradient(var(--beak), var(--beak)) 6px 0 / 6px 100% no-repeat,
+    linear-gradient(var(--beak), var(--beak)) calc(100% - 6px) 0 / 6px 100% no-repeat;
+}
+.g-ladder li {
+  flex: none;
+  height: 8px;
+  margin: 0 6px;
+  border-radius: 6px;
+  background: var(--beak);
+  border: 2px solid var(--ink);
+}
+
+.g-step {
+  list-style: none;
+  background: linear-gradient(var(--kps-violet), var(--kps-blue));
+  border: 3px solid var(--ink);
+  border-top: 6px solid #CFD6FF;
+  border-radius: 8px;
+  box-shadow: 0 6px 0 rgba(30, 27, 58, .4);
+}
+
+/* ---------- Ressort ---------- */
+.g-trampoline {
+  background: var(--kps-gradient);
+  border: 4px solid var(--ink);
+  border-radius: 14px 14px 6px 6px;
+  color: var(--snow);
+  font-weight: 800;
+  cursor: pointer;
+  transform-origin: bottom center;
+  transition: transform .12s ease-out;
+  box-shadow: 0 6px 0 rgba(30, 27, 58, .4);
+}
+.g-trampoline.is-on { transform: scaleY(.7); }
+
+/* ---------- Levier ---------- */
+.g-switch {
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  border: 4px solid var(--ink);
+  border-radius: 999px;
+  background:
+    radial-gradient(circle, var(--snow) 0 52%, var(--ink) 56% 66%, transparent 70%) left center / 50% 100% no-repeat,
+    #8A8FB5;
+  transition: background-position .2s ease, background-color .2s ease;
+}
+.g-switch:checked, .g-switch.is-on {
+  background:
+    radial-gradient(circle, var(--snow) 0 52%, var(--ink) 56% 66%, transparent 70%) right center / 50% 100% no-repeat,
+    #2E9E5B;
+}
+
+/* ---------- Porte ---------- */
+.g-door {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 8px;
+  background:
+    repeating-linear-gradient(90deg, rgba(30, 27, 58, .25) 0 3px, transparent 3px 20px),
+    linear-gradient(var(--kps-violet), var(--kps-blue));
+  border: 4px solid var(--kps-red);
+  border-radius: 10px 10px 0 0;
+  transition: transform .8s cubic-bezier(.6, 0, .3, 1), border-color .4s;
+}
+.g-door input {
+  width: 85%;
+  padding: 6px 8px;
+  background: var(--snow);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+}
+.g-door.is-open {
+  border-color: #2E9E5B;
+  transform: translateY(calc(-100% + 12px));
+}
+
+/* ---------- Curseur ---------- */
+.g-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 40px;
+  background: transparent;
+  cursor: grab;
+}
+.g-range::-webkit-slider-runnable-track {
+  height: 16px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: linear-gradient(90deg, #CFD6FF, var(--snow));
+}
+.g-range::-moz-range-track {
+  height: 10px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: linear-gradient(90deg, #CFD6FF, var(--snow));
+}
+.g-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 36px;
+  height: 36px;
+  margin-top: -13px;
+  border: 4px solid var(--ink);
+  border-radius: 50%;
+  background: var(--kps-gradient);
+  box-shadow: 0 4px 0 rgba(30, 27, 58, .4);
+}
+.g-range::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border: 4px solid var(--ink);
+  border-radius: 50%;
+  background: var(--kps-gradient);
+  box-shadow: 0 4px 0 rgba(30, 27, 58, .4);
+}
+.g-range:active { cursor: grabbing; }
+
+/* ---------- Pupitre ---------- */
+.g-select {
+  background: #FBF6E6;
+  color: var(--ink);
+  border: 4px solid var(--ink);
+  border-radius: 10px 10px 4px 4px;
+  padding: 6px 10px;
+  font-weight: 700;
+  box-shadow: 0 8px 0 rgba(30, 27, 58, .4);
+  cursor: pointer;
+}
+
+/* ---------- Tiroir ---------- */
+.g-drawer {
+  background: linear-gradient(#B07A48, #8C5A30);
+  border: 4px solid var(--ink);
+  border-radius: 10px;
+  color: var(--snow);
+  box-shadow: 0 8px 0 rgba(30, 27, 58, .4);
+  transition: border-radius .2s;
+}
+.g-drawer > summary {
+  cursor: pointer;
+  padding: 6px 10px;
+  font-weight: 800;
+  list-style: none;
+  color: var(--snow);
+  text-shadow: 0 2px 0 var(--ink);
+}
+.g-drawer > summary::-webkit-details-marker { display: none; }
+.g-drawer[open] {
+  background: linear-gradient(#D9A56B, #B07A48);
+  border-top: 8px solid #F3D3A4;   /* planche : bord supérieur clair */
+  border-radius: 4px;
+}
+
+/* ---------- Pont ---------- */
+.g-bridge {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 4px solid var(--ink);
+  border-radius: 8px;
+  background: rgba(30, 27, 58, .25);
+  overflow: hidden;
+}
+.g-bridge::-webkit-progress-bar {
+  background: repeating-linear-gradient(90deg, transparent 0 18px, rgba(30, 27, 58, .35) 18px 20px);
+}
+.g-bridge::-webkit-progress-value {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 18px, rgba(30, 27, 58, .45) 18px 20px),
+    linear-gradient(#D9A56B, #8C5A30);
+  transition: width .3s ease;
+}
+.g-bridge::-moz-progress-bar {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 18px, rgba(30, 27, 58, .45) 18px 20px),
+    linear-gradient(#D9A56B, #8C5A30);
+}
+
+/* ---------- Labyrinthe ---------- */
+.g-maze {
+  border-collapse: collapse;
+  background: #FBF6E6;
+  border: 4px solid var(--ink);
+}
+.g-maze td {
+  border: 2px solid var(--ink);
+  padding: 0;
+  text-align: center;
+  color: var(--ink);
+}
+.g-maze td.is-trap {
+  background: repeating-linear-gradient(45deg, var(--kps-red) 0 8px, #B02A2F 8px 16px);
+}
+.g-maze td.is-safe { background: #7FD3A0; }
+
+/* ---------- Mur à pousser ---------- */
+.g-pushwall {
+  background: linear-gradient(90deg, #8A8FB5, #6A6F96);
+  color: var(--snow);
+  border: 5px solid var(--ink);
+  border-radius: 8px;
+  resize: both;
+  overflow: auto;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  box-shadow: 8px 0 0 rgba(30, 27, 58, .4);
+}
+
+/* ---------- Titre en lettres géantes ---------- */
+.g-title {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  font-weight: 900;
+  line-height: 1;
+}
+.g-title span {
+  display: inline-block;
+  padding: .05em .12em;
+  color: var(--snow);
+  background: var(--kps-gradient);
+  border: 4px solid var(--ink);
+  border-top: 8px solid #CFD6FF;
+  border-radius: 12px;
+  text-shadow: 0 3px 0 var(--ink);
+  box-shadow: 0 8px 0 rgba(30, 27, 58, .4);
+}
+
+/* ---------- Portail ---------- */
+.g-portal-link {
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 4px solid var(--ink);
+  color: var(--snow);
+  font-weight: 800;
+  text-decoration: none;
+  text-shadow: 0 2px 0 var(--ink);
+  animation: g-portal-glow 2.4s ease-in-out infinite;
+}
+.g-portal-link::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  background: conic-gradient(var(--kps-blue), var(--kps-violet), var(--kps-red), var(--kps-violet), var(--kps-blue));
+  animation: g-portal-spin 3s linear infinite;
+}
+@keyframes g-portal-spin { to { transform: rotate(360deg); } }
+@keyframes g-portal-glow {
+  0%, 100% { box-shadow: 0 0 14px 2px rgba(123, 63, 143, .7); }
+  50%      { box-shadow: 0 0 34px 10px rgba(230, 58, 63, .7); }
+}
+
+/* ---------- Objet à ramasser ---------- */
+.g-collectible {
+  display: inline-block;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--snow) 0 30%, var(--beak) 32% 65%, transparent 70%);
+  filter: drop-shadow(0 0 8px rgba(242, 163, 58, .9));
+  animation: g-float 2.2s ease-in-out infinite;
+}
+@keyframes g-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+/* ---------- Danger ---------- */
+.g-hazard {
+  background: repeating-linear-gradient(-45deg, var(--kps-red) 0 14px, var(--ink) 14px 28px);
+  background-size: 40px 40px;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  opacity: .88;
+  animation: g-hazard-move 1.6s linear infinite;
+}
+@keyframes g-hazard-move { to { background-position: 40px 0; } }
+
+/* ---------- PNJ, carte de musée, dialogue ---------- */
+.g-npc {
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 0 rgba(30, 27, 58, .35));
+}
+
+.g-museum-card {
+  background: #FBF6E6;
+  color: var(--ink);
+  padding: 10px 14px;
+  border: 3px solid var(--ink);
+  border-left: 10px solid var(--kps-violet);
+  border-radius: 8px;
+  box-shadow: 0 8px 0 rgba(30, 27, 58, .35);
+}
+
+.g-dialog {
+  background: var(--snow);
+  color: var(--ink);
+  padding: 12px 16px;
+  border: 4px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 0 8px 0 rgba(30, 27, 58, .4);
+}
+.g-dialog::backdrop { background: transparent; }
+
+/* ---------- États d'élément ---------- */
+.g-platform.is-broken, .g-step.is-broken, .g-bridge.is-broken {
+  opacity: .45;
+  filter: grayscale(1);
+  clip-path: polygon(0 0, 30% 0, 40% 100%, 55% 0, 100% 0, 100% 100%, 0 100%);
+}
+.g-hazard.is-clean {
+  background: rgba(127, 211, 160, .3);
+  border-color: #2E9E5B;
+  animation: none;
+  opacity: .5;
+}
+
+/* ---------- Mode inspecteur : étiquettes de balise ---------- */
+#game.is-inspector :is(.g-platform, .g-wall, .g-text-platform, .g-ladder, .g-step,
+  .g-trampoline, .g-switch, .g-door, .g-range, .g-select, .g-drawer, .g-bridge, .g-maze,
+  .g-pushwall, .g-title, .g-portal-link, .g-collectible, .g-hazard, .g-npc,
+  .g-museum-card, .g-dialog) {
+  outline: 2px dashed #22E5F5;
+  outline-offset: 2px;
+}
+#game.is-inspector :is(.g-platform, .g-wall, .g-text-platform, .g-ladder, .g-step,
+  .g-trampoline, .g-switch, .g-door, .g-drawer, .g-maze, .g-title, .g-portal-link,
+  .g-collectible, .g-hazard, .g-museum-card, .g-dialog)::before {
+  position: absolute;
+  top: -22px;
+  left: 0;
+  z-index: 20;
+  padding: 1px 6px;
+  background: var(--ink);
+  color: #7FF6FF;
+  border: 1px solid #22E5F5;
+  border-radius: 4px;
+  font: 700 12px/1.4 ui-monospace, Menlo, Consolas, monospace;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#game.is-inspector .g-platform::before      { content: "<div>"; }
+#game.is-inspector .g-wall::before          { content: "<div>"; }
+#game.is-inspector .g-text-platform::before { content: "<p>"; }
+#game.is-inspector .g-ladder::before        { content: "<ul>"; }
+#game.is-inspector .g-step::before          { content: "<li>"; }
+#game.is-inspector .g-trampoline::before    { content: "<button>"; }
+#game.is-inspector .g-switch::before        { content: "<input type=checkbox>"; }
+#game.is-inspector .g-door::before          { content: "<form>"; }
+#game.is-inspector .g-drawer::before        { content: "<details>"; }
+#game.is-inspector .g-maze::before          { content: "<table>"; }
+#game.is-inspector .g-title::before         { content: "<h1>"; }
+#game.is-inspector .g-portal-link::before   { content: "<a>"; }
+#game.is-inspector .g-collectible::before   { content: "<span>"; }
+#game.is-inspector .g-hazard::before        { content: "<div>"; }
+#game.is-inspector .g-museum-card::before   { content: "<article>"; }
+#game.is-inspector .g-dialog::before        { content: "<dialog>"; }
+/* Éléments remplacés (range, select, progress, textarea, img) : contour cyan seul. */
+
+/* ---------- Mouvement réduit ---------- */
+#game.reduce-motion :is(.g-portal-link, .g-collectible, .g-hazard),
+#game.reduce-motion .g-portal-link::after { animation: none; }
+#game.reduce-motion :is(.g-trampoline, .g-door, .g-switch, .g-drawer) { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .g-portal-link, .g-portal-link::after, .g-collectible, .g-hazard { animation: none; }
+  .g-trampoline, .g-door, .g-switch, .g-drawer, .g-bridge::-webkit-progress-value { transition: none; }
+}

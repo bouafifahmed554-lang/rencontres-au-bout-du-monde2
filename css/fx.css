@@ -1,0 +1,62 @@
+/* css/fx.css : transitions temporelles, ralenti, bouclier, KERNEL PANIC, cinématiques, portail.
+   Tout se réduit à de simples fondus avec prefers-reduced-motion ou le bouton ◐. */
+
+/* ---------- Voiles de transition (#fx-layer) ---------- */
+#fx-layer { opacity: 0; transition: opacity .6s ease; }
+#fx-layer.is-on { opacity: 1; }
+#fx-layer.fx-fade { background: var(--ink); }
+#fx-layer.fx-warp {
+  background:
+    repeating-radial-gradient(circle at 50% 50%, rgba(95, 227, 255, .35) 0 6px, transparent 6px 26px),
+    radial-gradient(circle, #7B3F8F, #1E1B3A 70%);
+}
+#fx-layer.fx-warp.is-on { animation: warp 1.2s ease-in-out infinite; }
+@keyframes warp { 50% { filter: hue-rotate(60deg) brightness(1.3); transform: scale(1.06) rotate(2deg); } }
+#fx-layer.fx-iris { background: radial-gradient(circle, transparent 0 0, var(--ink) 1px); }
+#fx-layer.fx-iris.is-on { background: var(--ink); }
+
+/* ---------- Flash de collecte ---------- */
+#game.fx-flash #viewport { animation: flash .7s ease-out; }
+@keyframes flash { 0% { filter: brightness(1.35) saturate(1.3); } 100% { filter: none; } }
+
+/* ---------- Ralenti (INTELLIGENCE) ---------- */
+#viewport::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; z-index: 30; }
+#game.is-slowmo #viewport::after {
+  opacity: 1;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(91, 140, 255, .45)),
+    repeating-linear-gradient(0deg, rgba(91, 140, 255, .06) 0 2px, transparent 2px 5px);
+}
+#game.is-slowmo #world { filter: saturate(.7) hue-rotate(-10deg); }
+
+/* ---------- Bandes de cinéma ---------- */
+#viewport::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 31;
+  border-block: 0 solid #000; transition: border-width .5s ease;
+}
+#game.is-cutscene #viewport::before { border-block-width: 6vh; }
+#game.is-cutscene #touch-controls { opacity: .2; }
+
+/* ---------- Portail (accessoire SVG) ---------- */
+.fx-portal { filter: drop-shadow(0 0 18px rgba(123, 63, 143, .9)) drop-shadow(0 0 40px rgba(95, 227, 255, .5)); }
+.fx-portal.is-opening { animation: portal-open 1s cubic-bezier(.2, 1.4, .4, 1) both, portal-pulse 1.6s 1s ease-in-out infinite alternate; }
+@keyframes portal-open { from { transform: scale(0) rotate(-90deg); opacity: 0; } }
+@keyframes portal-pulse { to { filter: drop-shadow(0 0 30px rgba(230, 58, 63, .9)) drop-shadow(0 0 60px rgba(95, 227, 255, .7)); } }
+
+/* ---------- KERNEL PANIC ---------- */
+#game.is-panic #viewport { animation: panic-shake .18s steps(2) infinite; }
+#game.is-panic #world { filter: drop-shadow(4px 0 0 rgba(255, 0, 60, .7)) drop-shadow(-4px 0 0 rgba(0, 255, 230, .7)) contrast(1.2); }
+#game.is-panic #hud { animation: panic-hud .3s steps(3) infinite; }
+#game.is-panic #viewport::after {
+  opacity: 1;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .35) 0 2px, transparent 2px 4px), linear-gradient(rgba(140, 255, 158, .08), rgba(255, 0, 60, .08));
+}
+@keyframes panic-shake { 50% { translate: 3px -2px; } }
+@keyframes panic-hud { 33% { translate: -6px 0; filter: hue-rotate(90deg); } 66% { translate: 4px 2px; } }
+[data-panic] { transition: translate .6s cubic-bezier(.3, 1.6, .5, 1), rotate .6s; }
+
+/* ---------- Animations réduites ---------- */
+#game.reduce-motion #fx-layer.fx-warp.is-on, #game.reduce-motion.is-panic #viewport, #game.reduce-motion.is-panic #hud { animation: none; }
+#game.reduce-motion .fx-portal.is-opening { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  #fx-layer.fx-warp.is-on, #game.is-panic #viewport, #game.is-panic #hud, .fx-portal.is-opening { animation: none; }
+}

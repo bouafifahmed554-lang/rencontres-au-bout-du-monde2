@@ -1,0 +1,213 @@
+/* css/zones/zones-past.css : intégration (complète la série C3 de l'agent C).
+   Décors des cinq salles du passé + éléments du hall du musée créés pour l'intégration.
+   Sélecteur de zone : #game[data-zone="..."] (posé par le moteur). CSS pur, aucune image. */
+
+/* =========================================================
+   Commun : musée (intérieur, couloir), mer, sols
+   ========================================================= */
+.deco-prop.is-behind { z-index: -2; }
+#zone-museum-in::after, #zone-museum-out::after { display: none; } /* façade remplacée par le SVG de l'agent A */
+.deco-corridor {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 238px, rgba(30, 27, 58, .12) 238px 242px),
+    linear-gradient(#8C86B5, #A9A3CC 60%, #BDB5DA);
+  border-bottom: 6px solid #6E6896;
+}
+.deco-hall { background: linear-gradient(var(--d-lav-3, #CFC6E6), var(--d-lav-3, #CFC6E6)) left 0 bottom 0 / 100% 6px no-repeat, linear-gradient(#F4F1FB, #E3DDF2); border-right: 10px solid #CFC8E3; }
+.deco-sea { background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .35) 0 18px, transparent 18px 60px) 0 6px / 100% 3px no-repeat, linear-gradient(#8FB0E6, #4F78C4); }
+.g-platform.is-ground.is-street { background: linear-gradient(#B8B3CF, #9C97B8); border-top-color: #DCD8EA; }
+.g-platform.is-ground.is-ice { background: linear-gradient(#FFFFFF, #CFE3F5 40%, #93B2DA); border-top-color: #FFFFFF; }
+.g-platform.is-ground.is-grass { background: linear-gradient(#7FB98F 0 10px, #8A5A2B 10px, #6B4422); border-top-color: #A7D3A6; }
+
+/* =========================================================
+   ZONE 1 · 2006-2010 · Web rétro, ordinateurs, câbles
+   ========================================================= */
+#game[data-zone="zone-2006"] { background: linear-gradient(#6FA8E8, #A9D1F5 55%, #E3F1FB); }
+#game[data-zone="zone-2006"] .bg-far {
+  background:
+    linear-gradient(#FFFFFF, #FFFFFF) 60px 120px / 80px 20px no-repeat,
+    linear-gradient(#FFFFFF, #FFFFFF) 40px 140px / 140px 20px no-repeat,
+    linear-gradient(90deg, transparent 0 40px, rgba(255, 255, 255, .9) 40px 120px, transparent 120px) left 0 top 140px / 520px 20px repeat-x,
+    linear-gradient(90deg, transparent 0 20px, rgba(255, 255, 255, .9) 20px 160px, transparent 160px) left 0 top 160px / 520px 20px repeat-x;
+}
+#game[data-zone="zone-2006"] .bg-mid {
+  background:
+    radial-gradient(ellipse 300px 120px at 50% 100%, #5FBF6A 0 98%, transparent 100%) left bottom 60px / 600px 160px repeat-x,
+    radial-gradient(ellipse 260px 90px at 50% 100%, #4CA85A 0 98%, transparent 100%) left 300px bottom 60px / 600px 130px repeat-x;
+}
+#game[data-zone="zone-2006"] .bg-near {
+  background:
+    linear-gradient(90deg, transparent 0 180px, #6E6A5C 180px 186px, transparent 186px) left bottom 80px / 400px 220px repeat-x,
+    radial-gradient(ellipse 200px 40px at 50% 0, transparent 0 96%, #39407A 97% 99%, transparent 100%) left bottom 270px / 400px 40px repeat-x;
+}
+.g-platform.is-ground.is-pixel {
+  background: repeating-conic-gradient(#5D6B8F 0 25%, #4C5A7E 0 50%) 0 0 / 20px 20px;
+  border-top: 8px solid #8CF5A5;
+}
+.deco-cables {
+  background:
+    radial-gradient(ellipse 60px 30px at 20% 30%, transparent 70%, #1E1B3A 72% 80%, transparent 82%) 0 0 / 120px 60px,
+    radial-gradient(ellipse 60px 30px at 70% 60%, transparent 70%, #E63A3F 72% 80%, transparent 82%) 0 0 / 140px 60px,
+    radial-gradient(ellipse 60px 30px at 50% 50%, transparent 70%, #3B4DA8 72% 80%, transparent 82%) 0 0 / 100px 50px,
+    linear-gradient(#2A2650, #14122B);
+}
+.deco-rack {
+  background:
+    radial-gradient(circle 3px at 20px 14px, #8CF5A5 0 96%, transparent) 0 0 / 100% 30px,
+    radial-gradient(circle 3px at 34px 14px, #FFC94A 0 96%, transparent) 0 0 / 100% 46px,
+    repeating-linear-gradient(0deg, #2A2E40 0 26px, #3A3F55 26px 30px);
+  border: 4px solid #1E1B3A; border-radius: 6px;
+  animation: leds 1s steps(2) infinite;
+}
+@keyframes leds { 50% { filter: brightness(1.3); } }
+#zone-2006 .deco-year { color: rgba(30, 27, 58, .1); font-family: ui-monospace, Menlo, Consolas, monospace; }
+
+/* =========================================================
+   ZONE 2 · 2011-2015 · Laboratoires, espace, robots
+   ========================================================= */
+#game[data-zone="zone-2011"] { background: linear-gradient(#0E1640, #23306E 55%, #4C5FA8); }
+#game[data-zone="zone-2011"] .bg-far {
+  background:
+    radial-gradient(circle 1.5px at 20px 30px, #fff 0 96%, transparent) 0 0 / 90px 70px,
+    radial-gradient(circle 1px at 60px 50px, #CFE3FF 0 96%, transparent) 0 0 / 130px 90px,
+    radial-gradient(ellipse 60px 10px at 80% 20%, rgba(255, 255, 255, .8), transparent 70%) 0 40px / 1400px 300px no-repeat,
+    radial-gradient(circle 14px at 86% 22%, #EAF2FF 0 60%, rgba(95, 227, 255, .4) 70%, transparent 100%) 0 40px / 1400px 300px no-repeat;
+}
+#game[data-zone="zone-2011"] .bg-mid {
+  background:
+    radial-gradient(circle 4px at 40px 40px, #FFE9A8 0 96%, transparent) left bottom 120px / 120px 90px,
+    linear-gradient(90deg, transparent 0 30px, #1A2350 30px 250px, transparent 250px) left bottom 80px / 520px 320px repeat-x,
+    linear-gradient(90deg, transparent 0 300px, #222C5E 300px 470px, transparent 470px) left bottom 80px / 520px 220px repeat-x;
+}
+#game[data-zone="zone-2011"] .bg-near {
+  background:
+    linear-gradient(#5D6B8F, #5D6B8F) left bottom 200px / 100% 10px no-repeat,
+    linear-gradient(90deg, transparent 0 200px, #5D6B8F 200px 210px, transparent 210px) left bottom 80px / 360px 130px repeat-x;
+}
+.g-platform.is-ground.is-lab { background: linear-gradient(#F4F7FF 0 6px, #DCE3F5 6px) 0 0 / 60px 100%, #DCE3F5; background-image: repeating-linear-gradient(90deg, #E9EEFB 0 58px, #B9C2DA 58px 60px); border-top-color: #9FE8FF; }
+.deco-void { z-index: -2; }
+#zone-2011 .deco-year { color: rgba(207, 214, 255, .12); }
+#zone-2011 .g-sign.is-hint { background: rgba(207, 246, 255, .95); }
+
+/* =========================================================
+   ZONE 3 · 2016-2019 · Industrie -> renouvelables, pollution variable
+   ========================================================= */
+#game[data-zone="zone-2016"] { background: linear-gradient(#8FB9E8, #CFE6F5 60%, #EAF6E8); }
+#game[data-zone="zone-2016"] .bg-far {
+  background:
+    linear-gradient(90deg, transparent 0 40px, #8A8F9A 40px 70px, transparent 70px) left bottom 200px / 700px 300px repeat-x,
+    linear-gradient(90deg, transparent 0 120px, #9AA0AA 120px 140px, transparent 140px) left bottom 200px / 700px 240px repeat-x,
+    radial-gradient(ellipse 400px 120px at 50% 100%, #9CC9A4 0 98%, transparent 100%) left bottom 80px / 800px 220px repeat-x;
+}
+#game[data-zone="zone-2016"] .bg-mid {
+  background:
+    radial-gradient(circle 50px at 60px 60px, #6FA77C 0 96%, transparent) left bottom 80px / 220px 120px repeat-x,
+    radial-gradient(circle 36px at 160px 80px, #8FC79B 0 96%, transparent) left bottom 80px / 260px 120px repeat-x;
+}
+#game[data-zone="zone-2016"] .bg-near { background: radial-gradient(ellipse 50px 18px at 50% 100%, #7FB98F 0 96%, transparent) left bottom 74px / 140px 24px repeat-x; }
+.g-platform.is-ground.is-asphalt { background: linear-gradient(#55545E, #3E3D46); border-top-color: #8C8B94; }
+.deco-smog {
+  z-index: 5 !important; pointer-events: none;
+  background: linear-gradient(rgba(110, 90, 50, .65), rgba(140, 120, 70, .35) 60%, rgba(140, 120, 70, .1));
+  opacity: calc(var(--pollution, 0) * .75); transition: opacity 1.5s ease;
+}
+.deco-factory {
+  background:
+    linear-gradient(#6E6A72, #55515A) left bottom / 100% 55% no-repeat,
+    linear-gradient(#7C7880, #7C7880) 50px 0 / 34px 60% no-repeat,
+    linear-gradient(#7C7880, #7C7880) 150px 50px / 30px 50% no-repeat,
+    linear-gradient(#7C7880, #7C7880) 270px 20px / 38px 55% no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 30px, rgba(255, 233, 168, .5) 30px 50px) left bottom 30px / 100% 26px no-repeat;
+}
+.deco-factory::before { content: ""; position: absolute; left: 40px; top: -90px; width: 260px; height: 110px; background: radial-gradient(circle at 20% 80%, rgba(90, 85, 80, .8) 0 30px, transparent 32px), radial-gradient(circle at 45% 50%, rgba(100, 95, 90, .7) 0 40px, transparent 42px), radial-gradient(circle at 75% 70%, rgba(90, 85, 80, .7) 0 34px, transparent 36px); animation: smoke-rise 6s ease-in-out infinite alternate; opacity: var(--pollution, 1); }
+@keyframes smoke-rise { to { transform: translate(20px, -20px) scale(1.1); } }
+.deco-wind { z-index: -1; }
+.deco-wind::before { content: ""; position: absolute; left: calc(50% - 5px); top: 30px; bottom: 0; width: 10px; background: #F4F5FA; border: 2px solid #8A8FB5; border-radius: 5px; }
+.deco-wind::after {
+  content: ""; position: absolute; left: calc(50% - 60px); top: -30px; width: 120px; height: 120px;
+  background:
+    linear-gradient(#F4F5FA, #F4F5FA) 56px 0 / 8px 60px no-repeat,
+    conic-gradient(from 0deg at 50% 50%, transparent 0 115deg, #F4F5FA 115deg 125deg, transparent 125deg 235deg, #F4F5FA 235deg 245deg, transparent 245deg),
+    radial-gradient(circle 8px, #8A8FB5 0 96%, transparent);
+  border-radius: 50%;
+}
+#zone-2016.is-renewable .deco-wind::after { animation: spin 2.4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.deco-solar { background: repeating-linear-gradient(90deg, #26305A 0 18px, #5FE3FF 18px 20px); border: 3px solid #8A8FB5; transform: skewX(-20deg); }
+#zone-2016.is-renewable .deco-solar { box-shadow: 0 0 20px rgba(95, 227, 255, .8); }
+.deco-forest {
+  background:
+    radial-gradient(circle 70px at 80px 90px, #3F8F55 0 96%, transparent) 0 0 / 200px 100%,
+    radial-gradient(circle 55px at 170px 140px, #57BF7A 0 96%, transparent) 0 0 / 230px 100%,
+    linear-gradient(90deg, transparent 0 76px, #7A5230 76px 86px, transparent 86px) 0 160px / 200px 180px repeat-x;
+  opacity: .55;
+}
+.g-wall.is-cliff { background: linear-gradient(#7FB98F 0 14px, #8A6B4A 14px, #6B4F35); border-color: #3B2A1A; border-radius: 14px 14px 0 0; }
+
+/* =========================================================
+   ZONE 4 · 2020-2022 · Hôpitaux, rues vides, solidarité, reconstruction
+   ========================================================= */
+#game[data-zone="zone-2020"] { background: linear-gradient(#9AA6C7, #C8CEE0 55%, #E9E6EF); }
+#game[data-zone="zone-2020"] .bg-far {
+  background:
+    linear-gradient(90deg, transparent 0 20px, #8D95B2 20px 120px, transparent 120px) left bottom 80px / 460px 300px repeat-x,
+    linear-gradient(90deg, transparent 0 160px, #9AA1BC 160px 230px, transparent 230px) left bottom 80px / 460px 380px repeat-x,
+    linear-gradient(90deg, transparent 0 280px, #8D95B2 280px 400px, transparent 400px) left bottom 80px / 460px 240px repeat-x;
+}
+#game[data-zone="zone-2020"] .bg-mid {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 22px, rgba(255, 233, 168, .55) 22px 34px) left bottom 150px / 100% 18px no-repeat,
+    linear-gradient(#A9AFC6, #A9AFC6) left bottom 80px / 100% 120px no-repeat;
+  opacity: .7;
+}
+#game[data-zone="zone-2020"] .bg-near { background: linear-gradient(90deg, transparent 0 60px, #7C84A2 60px 64px, transparent 64px) left bottom 80px / 90px 60px repeat-x; }
+.g-platform.is-ground.is-tiles { background: repeating-linear-gradient(90deg, #EEF6F2 0 46px, #C9DCD3 46px 48px); border-top-color: #9ED8BA; }
+.deco-hospital {
+  background:
+    linear-gradient(#2E9E5B, #2E9E5B) 230px 40px / 60px 18px no-repeat,
+    linear-gradient(#2E9E5B, #2E9E5B) 251px 19px / 18px 60px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 30px, #BFE3F5 30px 70px, transparent 70px 100px) 0 110px / 100% 50px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 30px, #BFE3F5 30px 70px, transparent 70px 100px) 0 190px / 100% 50px no-repeat,
+    linear-gradient(#F4F5FA, #DDE3F2);
+  border: 4px solid #8A8FB5; border-bottom: 0; border-radius: 10px 10px 0 0; opacity: .9;
+}
+.deco-shelter {
+  background: linear-gradient(to top right, #F2A33A 49%, transparent 50%) left top / 50% 40% no-repeat, linear-gradient(to top left, #F2A33A 49%, transparent 50%) right top / 50% 40% no-repeat, linear-gradient(#FBE3C0, #F2C88A) left bottom / 100% 60% no-repeat;
+  display: grid; place-items: end center; padding-bottom: 16px;
+}
+.deco-shelter span { font: 800 15px/1 var(--font-ui); color: #6B3A10; background: #fff; padding: 4px 8px; border-radius: 6px; }
+.deco-ruins {
+  background:
+    linear-gradient(80deg, transparent 40%, #8A8296 41% 60%, transparent 61%) 0 40px / 140px 280px no-repeat,
+    linear-gradient(100deg, transparent 30%, #9A92A6 31% 70%, transparent 71%) 260px 80px / 140px 240px no-repeat,
+    linear-gradient(#F2A33A, #F2A33A) 180px 0 / 8px 280px no-repeat,
+    linear-gradient(#F2A33A, #F2A33A) 120px 0 / 160px 8px no-repeat;
+  opacity: .75;
+}
+
+/* =========================================================
+   ZONE 5 · 2023-2026 · Villes intelligentes, IA, espoir
+   ========================================================= */
+#game[data-zone="zone-2023"] { background: linear-gradient(#F7C9D9, #FCE3C6 45%, #E7F2FB); }
+#game[data-zone="zone-2023"] .bg-far {
+  background:
+    radial-gradient(circle 70px at 80% 70%, #FFE9A8 0 70%, rgba(255, 233, 168, 0) 100%) 0 0 / 1600px 400px no-repeat,
+    linear-gradient(90deg, transparent 0 60px, #C7C0E6 60px 130px, transparent 130px) left bottom 80px / 380px 420px repeat-x,
+    linear-gradient(90deg, transparent 0 200px, #D5CFEE 200px 250px, transparent 250px) left bottom 80px / 380px 300px repeat-x;
+}
+#game[data-zone="zone-2023"] .bg-mid {
+  background:
+    radial-gradient(ellipse 40px 60px at 50% 40%, #57BF7A 0 96%, transparent) left bottom 80px / 260px 140px repeat-x,
+    repeating-linear-gradient(90deg, transparent 0 16px, rgba(95, 227, 255, .45) 16px 20px) left bottom 300px / 100% 4px no-repeat;
+}
+#game[data-zone="zone-2023"] .bg-near { background: radial-gradient(ellipse 40px 14px at 50% 100%, #7FD3A0 0 96%, transparent) left bottom 74px / 120px 20px repeat-x; }
+.g-platform.is-ground.is-smart { background: linear-gradient(90deg, rgba(95, 227, 255, .35) 0 2px, transparent 2px) 0 0 / 80px 100%, linear-gradient(#3B4DA8, #26305A); border-top-color: #9FE8FF; box-shadow: 0 -4px 16px rgba(95, 227, 255, .45); }
+.deco-city {
+  z-index: -2 !important; opacity: .55;
+  background:
+    linear-gradient(90deg, transparent 0 40px, #FFFFFF 40px 100px, transparent 100px) left bottom / 360px 80% repeat-x,
+    linear-gradient(90deg, transparent 0 150px, #EDE8FA 150px 230px, transparent 230px) left bottom / 360px 60% repeat-x,
+    repeating-linear-gradient(0deg, transparent 0 16px, rgba(95, 227, 255, .35) 16px 18px) left bottom / 100% 80% no-repeat;
+}
+.deco-school::before { content: "École des créateurs"; position: absolute; left: 0; top: -40px; padding: 6px 12px; border-radius: 10px; background: #fff; border: 3px solid var(--kps-violet); font: 800 15px/1 var(--font-ui); color: var(--kps-violet); white-space: nowrap; }
+#zone-2023 .deco-year { color: rgba(123, 63, 143, .1); }

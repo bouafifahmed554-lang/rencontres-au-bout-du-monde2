@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E1B3A">
+  <meta name="description" content="Rencontres au bout du monde : un jeu de plateforme dans le Musée des réussites de l'Humanité (2006-2046). Nuit de l'Info, défi KPS « Le pingouin prend la page ! ».">
+  <title>Rencontres au bout du monde · Musée des réussites de l'Humanité</title>
+  <link rel="icon" href="assets/img/kps-pingu.png">
+  <!-- Agent C -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/gameplay-elements.css">
+  <link rel="stylesheet" href="css/zones/zones-present.css">
+  <!-- Intégration -->
+  <link rel="stylesheet" href="css/zones/zones-past.css">
+  <link rel="stylesheet" href="css/zones/zones-future.css">
+  <link rel="stylesheet" href="css/mechanics.css">
+  <link rel="stylesheet" href="css/hud.css">
+  <link rel="stylesheet" href="css/fx.css">
+  <link rel="stylesheet" href="css/mobile.css">
+</head>
+<body>
+  <!-- Planches SVG de l'agent A (symboles réutilisés par <use>), injectées au démarrage -->
+  <div id="svg-sprites" aria-hidden="true"></div>
+
+  <div id="game" class="era-2026 char-fils">
+    <!-- LE MONDE : chaque salle du musée est une <section> construite avec de vraies balises HTML -->
+    <main id="viewport" aria-label="Le musée, terrain de jeu">
+      <div id="world">
+        <div class="bg-layer bg-far" aria-hidden="true"></div>
+        <div class="bg-layer bg-mid" aria-hidden="true"></div>
+        <div class="bg-layer bg-near" aria-hidden="true"></div>
+      </div>
+    </main>
+
+    <!-- HUD -->
+    <header id="hud">
+      <div class="hud-left">
+        <div id="hud-year" aria-label="Année">2026</div>
+        <div id="hud-char">
+          <img id="hud-char-img" alt="" width="40" height="50">
+          <div>
+            <span id="hud-char-name">Le fils</span>
+            <span id="hud-state">En forme</span>
+          </div>
+        </div>
+        <div id="hud-health" role="img" aria-label="Énergie"></div>
+      </div>
+      <div class="hud-center">
+        <div id="hud-fragments">
+          <span id="hud-frag-count">FRAGMENTS : 0 / 5</span>
+          <ul id="hud-frag-slots" aria-label="Fragments de la carte"></ul>
+        </div>
+        <p id="hud-objective"><span class="sr-only">Objectif : </span><span id="hud-objective-text"></span></p>
+        <progress id="hud-progress" max="12" value="0" aria-label="Progression de l'histoire"></progress>
+      </div>
+      <div class="hud-right">
+        <div id="hud-powers" aria-label="Pouvoirs"></div>
+        <div class="hud-buttons">
+          <button type="button" id="btn-inspector" class="hud-btn" aria-label="Mode inspecteur HTML (I)" title="Inspecteur HTML (I)">&lt;/&gt;</button>
+          <button type="button" id="btn-sound" class="hud-btn" aria-label="Couper le son" aria-pressed="false" title="Son">🔊</button>
+          <button type="button" id="btn-reduce-motion" class="hud-btn" aria-label="Réduire les animations" aria-pressed="false" title="Réduire les animations">◐</button>
+          <button type="button" id="btn-fullscreen" class="hud-btn" aria-label="Plein écran" title="Plein écran">⛶</button>
+          <button type="button" id="btn-pause" class="hud-btn" aria-label="Pause (P ou Échap)" title="Pause">⏸</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dialogue : un vrai <dialog> -->
+    <dialog id="dlg" class="g-dialog" aria-live="polite">
+      <div class="dlg-face" aria-hidden="true"></div>
+      <div class="dlg-body">
+        <p class="dlg-name"></p>
+        <p class="dlg-text"></p>
+      </div>
+      <span class="dlg-next" aria-hidden="true">E ▸</span>
+    </dialog>
+
+    <div id="inspector-tip" role="status" hidden></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Carte du musée (données de l'agent B) -->
+    <dialog id="museum-card-popup" class="popup" data-ui aria-labelledby="mc-title">
+      <article class="mc">
+        <p class="mc-head"><span class="mc-badge"></span> <span class="mc-year"></span></p>
+        <h2 class="mc-title" id="mc-title"></h2>
+        <p class="mc-text"></p>
+        <p class="mc-why"></p>
+        <p class="mc-note"></p>
+        <p class="mc-source"></p>
+        <button type="button" class="popup-close">Continuer la visite (E)</button>
+      </article>
+    </dialog>
+
+    <dialog id="fragment-popup" class="popup" data-ui aria-labelledby="fp-title">
+      <div class="fp">
+        <div class="fp-icon"></div>
+        <h2 class="fp-title" id="fp-title"></h2>
+        <p class="fp-meaning"></p>
+        <p class="fp-power"></p>
+        <h3>Les réussites de cette salle</h3>
+        <ul class="fp-cards"></ul>
+        <button type="button" class="popup-close">Continuer (E)</button>
+      </div>
+    </dialog>
+
+    <!-- KERNEL PANIC : réparation -->
+    <dialog id="panic" data-ui aria-labelledby="panic-title">
+      <h2 id="panic-title">KERNEL PANIC · kps-musee</h2>
+      <pre class="panic-log" aria-live="polite"></pre>
+      <p class="panic-status" role="status"></p>
+      <ul class="panic-modules"></ul>
+    </dialog>
+
+    <div id="year-banner" aria-live="polite">
+      <p class="yb-year"></p>
+      <p class="yb-title"></p>
+    </div>
+
+    <!-- Commandes tactiles -->
+    <div id="touch-controls" aria-hidden="true">
+      <div class="tc-move">
+        <button type="button" id="tc-left" data-action="left" aria-label="Gauche">◀</button>
+        <button type="button" id="tc-right" data-action="right" aria-label="Droite">▶</button>
+        <button type="button" id="tc-down" data-action="down" aria-label="Descendre">▼</button>
+      </div>
+      <div class="tc-act">
+        <button type="button" id="tc-interact" data-action="interact" aria-label="Interagir">E</button>
+        <button type="button" id="tc-up" data-action="up" aria-label="Grimper">⇡</button>
+        <button type="button" id="tc-jump" data-action="jump" aria-label="Sauter">▲</button>
+      </div>
+    </div>
+
+    <div id="fx-layer"></div>
+
+    <!-- ÉCRANS -->
+    <section id="screen-start" class="screen" data-ui aria-labelledby="start-title">
+      <div class="start-card">
+        <img src="assets/img/kps-pingu.png" alt="Pingu, la mascotte de Kernel Panic Systems" class="start-logo" width="139" height="139">
+        <p class="start-kicker">Musée des réussites de l’Humanité · 2006 – 2046</p>
+        <h1 id="start-title" class="start-title">Rencontres au bout du monde</h1>
+        <p id="start-subtitle" class="start-subtitle"></p>
+        <p class="start-intro">Ce musée est un jeu : ses murs, ses cartes, ses boutons et ses formulaires sont de vraies balises HTML sur lesquelles on marche, saute et grimpe. Suis le fils de Pingu, puis Pingu lui-même, à travers vingt ans de réussites humaines… et un futur encore à écrire.</p>
+        <div class="start-actions">
+          <button type="button" id="btn-play" class="btn btn-primary" autofocus></button>
+          <button type="button" id="btn-continue" class="btn"></button>
+          <button type="button" id="btn-collection" class="btn">Salle des collections</button>
+          <button type="button" id="btn-controls" class="btn"></button>
+        </div>
+        <p id="start-credits" class="start-credits"></p>
+      </div>
+    </section>
+
+    <section id="screen-pause" class="screen" data-ui aria-labelledby="pause-title">
+      <div class="menu-card">
+        <h2 id="pause-title"></h2>
+        <button type="button" id="btn-resume" class="btn btn-primary"></button>
+        <button type="button" id="btn-restart" class="btn"></button>
+        <button type="button" id="btn-pause-collection" class="btn">Salle des collections</button>
+        <button type="button" id="btn-pause-controls" class="btn"></button>
+        <button type="button" id="btn-quit" class="btn"></button>
+      </div>
+    </section>
+
+    <section id="screen-controls" class="screen" data-ui data-back="1" aria-labelledby="controls-title">
+      <div class="menu-card is-wide">
+        <h2 id="controls-title">Commandes</h2>
+        <div class="controls-cols">
+          <div><h3>Clavier</h3><ul id="controls-keyboard" class="controls-list"></ul></div>
+          <div><h3>Écran tactile</h3><ul id="controls-touch" class="controls-list"></ul></div>
+        </div>
+        <button type="button" class="btn btn-back">Retour</button>
+      </div>
+    </section>
+
+    <section id="screen-collection" class="screen" data-ui data-back="1" aria-labelledby="coll-title">
+      <div class="menu-card is-wide is-scroll">
+        <h2 id="coll-title">Salle des collections</h2>
+        <p>Toutes les cartes du musée, avec leurs sources. Les cartes de 2046 sont imaginaires.</p>
+        <div id="collection-list"></div>
+        <button type="button" class="btn btn-back">Retour</button>
+      </div>
+    </section>
+
+    <section id="screen-gameover" class="screen" data-ui aria-labelledby="go-title">
+      <div class="menu-card">
+        <h2 id="go-title"></h2>
+        <p id="go-text"></p>
+        <button type="button" id="btn-retry" class="btn btn-primary"></button>
+      </div>
+    </section>
+
+    <section id="screen-victory" class="screen" data-ui aria-labelledby="victory-title">
+      <div class="menu-card is-victory">
+        <img src="assets/img/kps-pingu.png" alt="" class="start-logo" width="110" height="110">
+        <h2 id="victory-title"></h2>
+        <p id="victory-text"></p>
+        <p id="victory-stats"></p>
+        <p id="victory-thanks"></p>
+        <button type="button" id="btn-replay" class="btn btn-primary"></button>
+        <button type="button" id="btn-victory-collection" class="btn">Salle des collections</button>
+      </div>
+    </section>
+
+    <div id="rotate-hint" aria-live="polite"><p></p></div>
+  </div>
+
+  <noscript>
+    <p style="color:#fff;padding:2rem;font:18px system-ui">Ce musée-jeu a besoin de JavaScript pour s’animer. Les données du musée sont lisibles dans le dossier <code>data/</code>.</p>
+  </noscript>
+  <!-- Version développeur : charge directement les modules ES (nécessite un petit serveur local, voir README) -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

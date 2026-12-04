@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 80" width="64" height="80" role="img">
+<title>Robot ancien</title>
+<!-- Choix : dessiné vers la droite puis miroir global pour faire face à GAUCHE (silhouette identique au père). Yeux : eye-l/eye-r dans state-off, eye-l-on/eye-r-on dans state-on (ids uniques). -->
+<style>.ro-m{fill:#7F90A8;stroke:#1E1B3A;stroke-width:2.6;stroke-linejoin:round}.ro-p{fill:#9FB0C6;stroke:#4A5870;stroke-width:1.2;stroke-linejoin:round}.ro-sc{fill:#B86B6F;stroke:#1E1B3A;stroke-width:1;stroke-linejoin:round}.ro-r{fill:#DDE4EF;stroke:#4A5870;stroke-width:.5}</style>
+<g transform="matrix(-1 0 0 1 64 0)">
+<ellipse cx="27" cy="69" rx="5.5" ry="2.6" fill="#5E6B80" stroke="#1E1B3A" stroke-width="1.4"/>
+<ellipse cx="39" cy="69" rx="5.5" ry="2.6" fill="#5E6B80" stroke="#1E1B3A" stroke-width="1.4"/>
+<path id="body" class="ro-m" d="M32 6C22 6 18 14 18 23C18 30 15 37 14 47C13 58 18 67 32 67C46 67 51 58 50 47C49 37 46 30 46 23C46 14 42 6 32 6Z"/>
+<path class="ro-p" d="M24 66C22 52 26 45 32 45C38 45 42 52 40 66Z"/>
+<path d="M17 38Q32 46 47 38M32 66V62" fill="none" stroke="#4A5870" stroke-width="1.2"/>
+<path d="M16 39Q13 46 14 54L20 55Q19 47 21 40Z" fill="#1E1B3A" opacity=".35" transform="translate(-1 2)"/>
+<path d="M16 39Q13 46 14 54L20 55Q19 47 21 40Z" class="ro-p" transform="translate(-2 1.5)"/>
+<g id="map-symbol" transform="translate(32 57) scale(.85) translate(-32 -56)"><path d="M32 48L40 56L32 64L24 56Z" fill="#B7C4D6" stroke="#2B3447" stroke-width=".9" stroke-linejoin="round"/><path d="M32 56V48M32 56L38 54M32 56L35.4 60.6M32 56L28.6 60.6M32 56L26 54" stroke="#2B3447" stroke-width=".8" fill="none"/></g>
+<circle class="ro-r" cx="21" cy="30" r="1.1"/><circle class="ro-r" cx="43" cy="30" r="1.1"/><circle class="ro-r" cx="19" cy="49" r="1.1"/><circle class="ro-r" cx="45" cy="49" r="1.1"/><circle class="ro-r" cx="23" cy="62" r="1.1"/><circle class="ro-r" cx="41" cy="62" r="1.1"/>
+<path d="M37 50l5 4M39 49l4 3M23 59l4-3" stroke="#1E1B3A" stroke-opacity=".5" stroke-width=".8" fill="none" stroke-linecap="round"/>
+<path d="M44 36C51 38 51 46 46 51" fill="none" stroke="#1E1B3A" stroke-width="3.2" stroke-linecap="round"/><path d="M44 36C51 38 51 46 46 51" fill="none" stroke="#F2A33A" stroke-width="1.5" stroke-linecap="round"/>
+<g id="scarf"><path class="ro-sc" d="M19 34Q32 42 46 33L47 39Q32 48 18 40Z"/><path class="ro-sc" d="M19 37L10 36L12 39L6 42L10 44L8 48L13 47L12 51L18 46L21 41Z"/></g>
+
+<g class="state state-off" transform="rotate(7 32 30)">
+<ellipse cx="33" cy="21" rx="14" ry="12" class="ro-p"/>
+<rect x="24" y="15" width="21" height="11" rx="5" fill="#232A3D"/>
+<circle id="eye-l" cx="29.5" cy="20.5" r="2.6" fill="#5A6277"/><circle id="eye-r" cx="39.5" cy="20.5" r="2.6" fill="#5A6277"/>
+<path d="M33 27L39 26L44 27.5L39 32Z" fill="#8C97A8" stroke="#2B3447" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M27 13l3 4" stroke="#1E1B3A" stroke-opacity=".5" stroke-width=".8"/>
+</g>
+
+<g class="state state-on" style="display:none">
+<ellipse cx="33" cy="21" rx="14" ry="12" class="ro-p"/>
+<rect x="24" y="15" width="21" height="11" rx="5" fill="#1E2640"/>
+<circle cx="29.5" cy="20.5" r="6" fill="#5FE3FF" opacity=".25"/><circle cx="39.5" cy="20.5" r="6" fill="#5FE3FF" opacity=".25"/>
+<path id="eye-l-on" d="M26.5 21q3-3.5 6 0" fill="none" stroke="#5FE3FF" stroke-width="2.2" stroke-linecap="round"/><path id="eye-r-on" d="M36.5 21q3-3.5 6 0" fill="none" stroke="#5FE3FF" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M33 27L39 26L44 27.5L39 32Z" fill="#8C97A8" stroke="#2B3447" stroke-width="1.1" stroke-linejoin="round"/>
+</g>
+</g>
+</svg>
